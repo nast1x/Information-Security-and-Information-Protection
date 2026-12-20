@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html  dir="ltr" lang="ru" xml:lang="ru">
+<head>
+    <title>NB3: Протоколы уровня приложений: 9.4.3 Взаимодействие между клиентом и сервером DHCP</title>
+    <link rel="icon" href="//learn.dlink.ru/pluginfile.php/1/theme_adaptable/favicon/1783943186/d_white_bckg_%23009688.png" />
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="keywords" content="moodle, NB3: Протоколы уровня приложений: 9.4.3 Взаимодействие между клиентом и сервером DHCP" />
+<link rel="stylesheet" type="text/css" href="https://learn.dlink.ru/theme/yui_combo.php?rollup/3.17.2/yui-moodlesimple-min.css" /><script id="firstthemesheet" type="text/css">/** Required in order to fix style inclusion problems in IE with YUI **/</script><link rel="stylesheet" type="text/css" href="https://learn.dlink.ru/theme/styles.php/adaptable/1783943186_1/all" />
+<script type="text/javascript">
+//<![CDATA[
+var M = {}; M.yui = {};
+M.pageloadstarttime = new Date();
+M.cfg = {"wwwroot":"https:\/\/learn.dlink.ru","sesskey":"3Qm1TFnEp0","themerev":"1783943186","slasharguments":1,"theme":"adaptable","iconsystemmodule":"core\/icon_system_standard","jsrev":"1727702153","admin":"admin","svgicons":true,"usertimezone":"UTC+3","contextid":34995};var yui1ConfigFn = function(me) {if(/-skin|reset|fonts|grids|base/.test(me.name)){me.type='css';me.path=me.path.replace(/\.js/,'.css');me.path=me.path.replace(/\/yui2-skin/,'/assets/skins/sam/yui2-skin')}};
+var yui2ConfigFn = function(me) {var parts=me.name.replace(/^moodle-/,'').split('-'),component=parts.shift(),module=parts[0],min='-min';if(/-(skin|core)$/.test(me.name)){parts.pop();me.type='css';min=''}
+if(module){var filename=parts.join('-');me.path=component+'/'+module+'/'+filename+min+'.'+me.type}else{me.path=component+'/'+component+'.'+me.type}};
+YUI_config = {"debug":false,"base":"https:\/\/learn.dlink.ru\/lib\/yuilib\/3.17.2\/","comboBase":"https:\/\/learn.dlink.ru\/theme\/yui_combo.php?","combine":false,"filter":null,"insertBefore":"firstthemesheet","groups":{"yui2":{"base":"https:\/\/learn.dlink.ru\/lib\/yuilib\/2in3\/2.9.0\/build\/","comboBase":"https:\/\/learn.dlink.ru\/theme\/yui_combo.php?","combine":false,"ext":false,"root":"2in3\/2.9.0\/build\/","patterns":{"yui2-":{"group":"yui2","configFn":yui1ConfigFn}}},"moodle":{"name":"moodle","base":"https:\/\/learn.dlink.ru\/theme\/yui_combo.php?m\/1727702153\/","combine":false,"comboBase":"https:\/\/learn.dlink.ru\/theme\/yui_combo.php?","ext":false,"root":"m\/1727702153\/","patterns":{"moodle-":{"group":"moodle","configFn":yui2ConfigFn}},"filter":null,"modules":{"moodle-core-chooserdialogue":{"requires":["base","panel","moodle-core-notification"]},"moodle-core-notification":{"requires":["moodle-core-notification-dialogue","moodle-core-notification-alert","moodle-core-notification-confirm","moodle-core-notification-exception","moodle-core-notification-ajaxexception"]},"moodle-core-notification-dialogue":{"requires":["base","node","panel","escape","event-key","dd-plugin","moodle-core-widget-focusafterclose","moodle-core-lockscroll"]},"moodle-core-notification-alert":{"requires":["moodle-core-notification-dialogue"]},"moodle-core-notification-confirm":{"requires":["moodle-core-notification-dialogue"]},"moodle-core-notification-exception":{"requires":["moodle-core-notification-dialogue"]},"moodle-core-notification-ajaxexception":{"requires":["moodle-core-notification-dialogue"]},"moodle-core-dragdrop":{"requires":["base","node","io","dom","dd","event-key","event-focus","moodle-core-notification"]},"moodle-core-formchangechecker":{"requires":["base","event-focus","moodle-core-event"]},"moodle-core-dock":{"requires":["base","node","event-custom","event-mouseenter","event-resize","escape","moodle-core-dock-loader","moodle-core-event"]},"moodle-core-dock-loader":{"requires":["escape"]},"moodle-core-languninstallconfirm":{"requires":["base","node","moodle-core-notification-confirm","moodle-core-notification-alert"]},"moodle-core-actionmenu":{"requires":["base","event","node-event-simulate"]},"moodle-core-maintenancemodetimer":{"requires":["base","node"]},"moodle-core-lockscroll":{"requires":["plugin","base-build"]},"moodle-core-popuphelp":{"requires":["moodle-core-tooltip"]},"moodle-core-event":{"requires":["event-custom"]},"moodle-core-blocks":{"requires":["base","node","io","dom","dd","dd-scroll","moodle-core-dragdrop","moodle-core-notification"]},"moodle-core-tooltip":{"requires":["base","node","io-base","moodle-core-notification-dialogue","json-parse","widget-position","widget-position-align","event-outside","cache-base"]},"moodle-core-checknet":{"requires":["base-base","moodle-core-notification-alert","io-base"]},"moodle-core-handlebars":{"condition":{"trigger":"handlebars","when":"after"}},"moodle-core_availability-form":{"requires":["base","node","event","event-delegate","panel","moodle-core-notification-dialogue","json"]},"moodle-backup-backupselectall":{"requires":["node","event","node-event-simulate","anim"]},"moodle-backup-confirmcancel":{"requires":["node","node-event-simulate","moodle-core-notification-confirm"]},"moodle-course-management":{"requires":["base","node","io-base","moodle-core-notification-exception","json-parse","dd-constrain","dd-proxy","dd-drop","dd-delegate","node-event-delegate"]},"moodle-course-dragdrop":{"requires":["base","node","io","dom","dd","dd-scroll","moodle-core-dragdrop","moodle-core-notification","moodle-course-coursebase","moodle-course-util"]},"moodle-course-formatchooser":{"requires":["base","node","node-event-simulate"]},"moodle-course-modchooser":{"requires":["moodle-core-chooserdialogue","moodle-course-coursebase"]},"moodle-course-categoryexpander":{"requires":["node","event-key"]},"moodle-course-util":{"requires":["node"],"use":["moodle-course-util-base"],"submodules":{"moodle-course-util-base":{},"moodle-course-util-section":{"requires":["node","moodle-course-util-base"]},"moodle-course-util-cm":{"requires":["node","moodle-course-util-base"]}}},"moodle-form-passwordunmask":{"requires":[]},"moodle-form-shortforms":{"requires":["node","base","selector-css3","moodle-core-event"]},"moodle-form-showadvanced":{"requires":["node","base","selector-css3"]},"moodle-form-dateselector":{"requires":["base","node","overlay","calendar"]},"moodle-question-searchform":{"requires":["base","node"]},"moodle-question-qbankmanager":{"requires":["node","selector-css3"]},"moodle-question-chooser":{"requires":["moodle-core-chooserdialogue"]},"moodle-question-preview":{"requires":["base","dom","event-delegate","event-key","core_question_engine"]},"moodle-availability_completion-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-availability_date-form":{"requires":["base","node","event","io","moodle-core_availability-form"]},"moodle-availability_grade-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-availability_group-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-availability_grouping-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-availability_profile-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-mod_assign-history":{"requires":["node","transition"]},"moodle-mod_bigbluebuttonbn-broker":{"requires":["base","node","datasource-get","datasource-jsonschema","datasource-polling","moodle-core-notification"]},"moodle-mod_bigbluebuttonbn-recordings":{"requires":["base","node","datasource-get","datasource-jsonschema","datasource-polling","moodle-core-notification"]},"moodle-mod_bigbluebuttonbn-imports":{"requires":["base","node"]},"moodle-mod_bigbluebuttonbn-rooms":{"requires":["base","node","datasource-get","datasource-jsonschema","datasource-polling","moodle-core-notification"]},"moodle-mod_bigbluebuttonbn-modform":{"requires":["base","node"]},"moodle-mod_forum-subscriptiontoggle":{"requires":["base-base","io-base"]},"moodle-mod_quiz-quizbase":{"requires":["base","node"]},"moodle-mod_quiz-toolboxes":{"requires":["base","node","event","event-key","io","moodle-mod_quiz-quizbase","moodle-mod_quiz-util-slot","moodle-core-notification-ajaxexception"]},"moodle-mod_quiz-dragdrop":{"requires":["base","node","io","dom","dd","dd-scroll","moodle-core-dragdrop","moodle-core-notification","moodle-mod_quiz-quizbase","moodle-mod_quiz-util-base","moodle-mod_quiz-util-page","moodle-mod_quiz-util-slot","moodle-course-util"]},"moodle-mod_quiz-repaginate":{"requires":["base","event","node","io","moodle-core-notification-dialogue"]},"moodle-mod_quiz-questionchooser":{"requires":["moodle-core-chooserdialogue","moodle-mod_quiz-util","querystring-parse"]},"moodle-mod_quiz-util":{"requires":["node","moodle-core-actionmenu"],"use":["moodle-mod_quiz-util-base"],"submodules":{"moodle-mod_quiz-util-base":{},"moodle-mod_quiz-util-slot":{"requires":["node","moodle-mod_quiz-util-base"]},"moodle-mod_quiz-util-page":{"requires":["node","moodle-mod_quiz-util-base"]}}},"moodle-mod_quiz-autosave":{"requires":["base","node","event","event-valuechange","node-event-delegate","io-form"]},"moodle-mod_quiz-modform":{"requires":["base","node","event"]},"moodle-message_airnotifier-toolboxes":{"requires":["base","node","io"]},"moodle-filter_glossary-autolinker":{"requires":["base","node","io-base","json-parse","event-delegate","overlay","moodle-core-event","moodle-core-notification-alert","moodle-core-notification-exception","moodle-core-notification-ajaxexception"]},"moodle-filter_mathjaxloader-loader":{"requires":["moodle-core-event"]},"moodle-editor_atto-editor":{"requires":["node","transition","io","overlay","escape","event","event-simulate","event-custom","node-event-html5","node-event-simulate","yui-throttle","moodle-core-notification-dialogue","moodle-core-notification-confirm","moodle-editor_atto-rangy","handlebars","timers","querystring-stringify"]},"moodle-editor_atto-plugin":{"requires":["node","base","escape","event","event-outside","handlebars","event-custom","timers","moodle-editor_atto-menu"]},"moodle-editor_atto-menu":{"requires":["moodle-core-notification-dialogue","node","event","event-custom"]},"moodle-editor_atto-rangy":{"requires":[]},"moodle-report_eventlist-eventfilter":{"requires":["base","event","node","node-event-delegate","datatable","autocomplete","autocomplete-filters"]},"moodle-report_loglive-fetchlogs":{"requires":["base","event","node","io","node-event-delegate"]},"moodle-gradereport_grader-gradereporttable":{"requires":["base","node","event","handlebars","overlay","event-hover"]},"moodle-gradereport_history-userselector":{"requires":["escape","event-delegate","event-key","handlebars","io-base","json-parse","moodle-core-notification-dialogue"]},"moodle-tool_capability-search":{"requires":["base","node"]},"moodle-tool_lp-dragdrop-reorder":{"requires":["moodle-core-dragdrop"]},"moodle-tool_monitor-dropdown":{"requires":["base","event","node"]},"moodle-assignfeedback_editpdf-editor":{"requires":["base","event","node","io","graphics","json","event-move","event-resize","transition","querystring-stringify-simple","moodle-core-notification-dialog","moodle-core-notification-alert","moodle-core-notification-exception","moodle-core-notification-ajaxexception"]},"moodle-atto_accessibilitychecker-button":{"requires":["color-base","moodle-editor_atto-plugin"]},"moodle-atto_accessibilityhelper-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_align-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_bold-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_charmap-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_clear-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_collapse-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_emoticon-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_equation-button":{"requires":["moodle-editor_atto-plugin","moodle-core-event","io","event-valuechange","tabview","array-extras"]},"moodle-atto_html-codemirror":{"requires":["moodle-atto_html-codemirror-skin"]},"moodle-atto_html-button":{"requires":["promise","moodle-editor_atto-plugin","moodle-atto_html-beautify","moodle-atto_html-codemirror","event-valuechange"]},"moodle-atto_html-beautify":{},"moodle-atto_image-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_indent-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_italic-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_link-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_managefiles-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_managefiles-usedfiles":{"requires":["node","escape"]},"moodle-atto_media-button":{"requires":["moodle-editor_atto-plugin","moodle-form-shortforms"]},"moodle-atto_noautolink-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_orderedlist-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_recordrtc-button":{"requires":["moodle-editor_atto-plugin","moodle-atto_recordrtc-recording"]},"moodle-atto_recordrtc-recording":{"requires":["moodle-atto_recordrtc-button"]},"moodle-atto_rtl-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_strike-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_subscript-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_superscript-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_table-button":{"requires":["moodle-editor_atto-plugin","moodle-editor_atto-menu","event","event-valuechange"]},"moodle-atto_title-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_underline-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_undo-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_unorderedlist-button":{"requires":["moodle-editor_atto-plugin"]}}},"gallery":{"name":"gallery","base":"https:\/\/learn.dlink.ru\/lib\/yuilib\/gallery\/","combine":false,"comboBase":"https:\/\/learn.dlink.ru\/theme\/yui_combo.php?","ext":false,"root":"gallery\/1727702153\/","patterns":{"gallery-":{"group":"gallery"}}}},"modules":{"core_filepicker":{"name":"core_filepicker","fullpath":"https:\/\/learn.dlink.ru\/lib\/javascript.php\/1727702153\/repository\/filepicker.js","requires":["base","node","node-event-simulate","json","async-queue","io-base","io-upload-iframe","io-form","yui2-treeview","panel","cookie","datatable","datatable-sort","resize-plugin","dd-plugin","escape","moodle-core_filepicker","moodle-core-notification-dialogue"]},"core_comment":{"name":"core_comment","fullpath":"https:\/\/learn.dlink.ru\/lib\/javascript.php\/1727702153\/comment\/comment.js","requires":["base","io-base","node","json","yui2-animation","overlay","escape"]},"mathjax":{"name":"mathjax","fullpath":"https:\/\/cdnjs.cloudflare.com\/ajax\/libs\/mathjax\/2.7.2\/MathJax.js?delayStartupUntil=configured"}}};
+M.yui.loader = {modules: {}};
+
+//]]>
+</script>
+    <!-- CSS print media -->
+    <link rel="stylesheet" type="text/css" href="https://learn.dlink.ru/theme/adaptable/style/print.css" media="print">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Twitter Card data -->
+    <meta name="twitter:card" value="summary">
+    <meta name="twitter:site" value="Портал дистанционного обучения D-Link" />
+    <meta name="twitter:title" value="NB3: Протоколы уровня приложений: 9.4.3 Взаимодействие между клиентом и сервером DHCP" />
+
+    <!-- Open Graph data -->
+    <meta property="og:title" content="NB3: Протоколы уровня приложений: 9.4.3 Взаимодействие между клиентом и сервером DHCP" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://learn.dlink.ru" />
+    <meta name="og:site_name" value="Портал дистанционного обучения D-Link" />
+
+    <!-- Chrome, Firefox OS and Opera on Android -->
+    <meta name="theme-color" content="#009688" />
+
+    <!-- Windows Phone -->
+    <meta name="msapplication-navbutton-color" content="#009688" />
+
+    <!-- iOS Safari -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="#009688" />
+
+    <!-- Load FA icons -->
+    <link rel="stylesheet" href="https://learn.dlink.ru/theme/adaptable/style/font-awesome.min.css">
+
+        <!-- Load Google Fonts -->
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,400i&subset=latin,'
+    rel='stylesheet'
+    type='text/css'>
+    
+            <link href='https://fonts.googleapis.com/css?family=Roboto+Slab:400,400i&subset=latin,'
+        rel='stylesheet'
+        type='text/css'>
+    
+            <link href='https://fonts.googleapis.com/css?family=Audiowide:400,400i&subset=latin,'
+        rel='stylesheet'
+        type='text/css'>
+    </head>
+
+<body  id="page-mod-lesson-view" class="format-topics  path-mod path-mod-lesson chrome dir-ltr lang-ru yui-skin-sam yui3-skin-sam learn-dlink-ru pagelayout-incourse course-122 context-34995 cmid-1378 category-46 two-column nozoom has-region-side-post used-region-side-post has-region-course-section-a empty-region-course-section-a side-post-only">
+
+<div class="skiplinks">
+    <a href="#maincontent" class="skip">Перейти к основному содержанию</a>
+</div><script type="text/javascript" src="https://learn.dlink.ru/theme/yui_combo.php?rollup/3.17.2/yui-moodlesimple-min.js"></script><script type="text/javascript" src="https://learn.dlink.ru/theme/jquery.php/core/jquery-3.2.1.min.js"></script>
+<script type="text/javascript" src="https://learn.dlink.ru/theme/jquery.php/theme_adaptable/pace-min.js"></script>
+<script type="text/javascript" src="https://learn.dlink.ru/theme/jquery.php/theme_adaptable/jquery-flexslider-min.js"></script>
+<script type="text/javascript" src="https://learn.dlink.ru/theme/jquery.php/theme_adaptable/tickerme.js"></script>
+<script type="text/javascript" src="https://learn.dlink.ru/theme/jquery.php/theme_adaptable/jquery-easing-min.js"></script>
+<script type="text/javascript" src="https://learn.dlink.ru/theme/jquery.php/theme_adaptable/adaptable.js"></script>
+<script type="text/javascript" src="https://learn.dlink.ru/lib/javascript.php/1727702153/lib/javascript-static.js"></script>
+<script type="text/javascript">
+//<![CDATA[
+document.body.className += ' jsenabled';
+//]]>
+</script>
+
+
+<div id="page" class="container-fluid nofull showblockicons">
+
+    <header id="page-header-wrapper"  >
+    <div id="above-header">
+        <div class="clearfix container userhead">
+            <div class="pull-left">
+                <ul class="usermenu2 nav navbar-nav navbar-right"></ul>            </div>
+
+            <div class="headermenu row">
+        <div class="dropdown secondone">
+            <a class="dropdown-toggle usermendrop" data-toggle="dropdown">
+
+<img src="https://learn.dlink.ru/theme/image.php/adaptable/core/1783943186/u/f1" alt="Изображение пользователя Анастасия  Рассказова" title="Изображение пользователя Анастасия  Рассказова" class="userpicture defaultuserpic" width="80" height="80" />Анастасия  Рассказова                <span class="fa fa-angle-down"></span>
+            </a>
+
+    <ul class="dropdown-menu usermen" role="menu">
+
+<li><a href="https://learn.dlink.ru/user/profile.php" title="Просмотр профиля"><i class="fa fa-user"></i>Просмотр профиля</a></li><li><a href="https://learn.dlink.ru/grade/report/overview/index.php" title="Оценки"><i class="fa fa-list-alt"></i>Оценки</a></li><li><a href="https://learn.dlink.ru/login/logout.php?sesskey=3Qm1TFnEp0" title="Выход"><i class="fa fa-sign-out"></i>Выход</a></li>
+    </ul>
+</div>
+</div>
+
+<div style="float: right; position: relative; display: inline; margin-left: 15px; height:20px;">
+</div>
+
+<div class="popover-region collapsed popover-region-notifications"
+    id="nav-notification-popover-container" data-userid="67836"
+    data-region="popover-region">
+    <div class="popover-region-toggle nav-link"
+        data-region="popover-region-toggle"
+        aria-role="button"
+        aria-controls="popover-region-container-6b0de3ff179796b0de3ff140ff2"
+        aria-haspopup="true"
+        aria-label="Показать окно без новых уведомлений"
+        tabindex="0">
+                <img class="icon " alt="Уведомления" title="Уведомления" src="https://learn.dlink.ru/theme/image.php/adaptable/core/1783943186/i/notifications" />
+        <div class="count-container hidden" data-region="count-container">0</div>
+
+    </div>
+    <div 
+        id="popover-region-container-6b0de3ff179796b0de3ff140ff2"
+        class="popover-region-container"
+        data-region="popover-region-container"
+        aria-expanded="false"
+        aria-hidden="true"
+        aria-label="Окно уведомления"
+        role="region">
+        <div class="popover-region-header-container">
+            <h3 class="popover-region-header-text" data-region="popover-region-header-text">Уведомления</h3>
+            <div class="popover-region-header-actions" data-region="popover-region-header-actions">        <a class="mark-all-read-button"
+           href="#"
+           title="Пометить все прочитанным"
+           data-action="mark-all-read"
+           role="button">
+            <span class="normal-icon"><img class="icon " alt="Пометить все прочитанным" title="Пометить все прочитанным" src="https://learn.dlink.ru/theme/image.php/adaptable/core/1783943186/t/markasread" /></span>
+            <span class="loading-icon icon-no-margin"><img class="icon " alt="Загрузка" title="Загрузка" src="https://learn.dlink.ru/theme/image.php/adaptable/core/1783943186/i/loading" /></span>
+        </a>
+        <a href="https://learn.dlink.ru/message/notificationpreferences.php?userid=67836"
+           title="Настройка уведомлений">
+            <img class="icon " alt="Настройка уведомлений" title="Настройка уведомлений" src="https://learn.dlink.ru/theme/image.php/adaptable/core/1783943186/i/settings" />
+        </a>
+</div>
+        </div>
+        <div class="popover-region-content-container" data-region="popover-region-content-container">
+            <div class="popover-region-content" data-region="popover-region-content">
+                        <div class="all-notifications"
+            data-region="all-notifications"
+            role="log"
+            aria-busy="false"
+            aria-atomic="false"
+            aria-relevant="additions"></div>
+        <div class="empty-message" tabindex="0" data-region="empty-message">Уведомлений нет</div>
+
+            </div>
+            <span class="loading-icon icon-no-margin"><img class="icon " alt="Загрузка" title="Загрузка" src="https://learn.dlink.ru/theme/image.php/adaptable/core/1783943186/i/loading" /></span>
+        </div>
+                <a class="see-all-link"
+                    href="https://learn.dlink.ru/message/output/popup/notifications.php">
+                    <div class="popover-region-footer-container">
+                        <div class="popover-region-seeall-text">Смотреть все</div>
+                    </div>
+                </a>
+    </div>
+</div>    </div>
+</div>
+
+
+
+<div id="page-header" class="clearfix container">
+
+<div id="logocontainer"><a href=https://learn.dlink.ru><img src=//learn.dlink.ru/pluginfile.php/1/theme_adaptable/logo/1783943186/dlink_white.png alt="logo" id="logo" /></a></div><div id="sitetitle">         
+         </div>
+            <div class="socialbox pull-right">
+                <div class="socialbox"></div>            </div>
+            
+    
+        <div id="course-header">
+                    </div>
+    </div>
+
+
+    <div id="navwrap">
+        <div class="container">
+            <div class="navbar">
+                <nav role="navigation" class="navbar-inner">
+                    <div class="container-fluid">
+                        <a class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </a>
+                        <div class="nav-collapse collapse ">
+                            <ul class="nav navbar-nav"><li><a title="Курсы" href="http://learn.dlink.ru/course/index.php">Курсы</a></li><li><a title="Новости" href="http://learn.dlink.ru/mod/forum/view.php?id=16">Новости</a></li><li class="dropdown"><a href="#cm_submenu_1" class="dropdown-toggle" data-toggle="dropdown" title="Полезные ссылки">Полезные ссылки</a><ul class="dropdown-menu"><li><a title="Проектирование сетей Wi-Fi" href="https://www.dlink.ru/tools/wi-fi/">Проектирование сетей Wi-Fi</a></li><li><a title="Облачный сервис mydlink" href="https://ru.mydlink.com/entrance">Облачный сервис mydlink</a></li></ul></ul>
+        <ul class="nav pull-right">
+           <li class="hbl">
+               <a href="javascript:void(0);" class="moodlezoom" title="Скрыть блоки">
+                   <i class="fa fa-indent fa-lg"></i>
+               <span class="zoomdesc">Скрыть блоки</span>
+           </a>
+       </li>
+       <li class="sbl">
+               <a href="javascript:void(0);" class="moodlezoom" title="Показать блоки">
+               <i class="fa fa-outdent fa-lg"></i>
+               <span class="zoomdesc">Показать блоки</span>
+           </a>
+       </li>
+        <li class="hbll">
+            <a href="javascript:void(0);" class="moodlewidth" title="Во весь экран">
+                <i class="fa fa-expand fa-lg"></i>
+                <span class="zoomdesc">Во весь экран</span>
+            </a>
+        </li>
+        <li class="sbll">
+            <a href="javascript:void(0);" class="moodlewidth" title="Стандартный вид">
+                <i class="fa fa-compress fa-lg"></i>
+                <span class="zoomdesc">Стандартный вид</span>
+            </a>
+            </li>
+        </ul>
+                            <div id="edittingbutton" class="pull-right breadcrumb-button">
+                                                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+</header>
+
+
+<div class="container outercont">
+    <div id="page-content" class="row-fluid">
+        <div id="page-navbar" class="span12"><ul class="breadcrumb"><li><a href="https://learn.dlink.ru/"><i title="Главная" class="fa fa-home fa-lg"></i></a></li><span class="separator"><i class="fa-angle-right fa"></i>
+                             </span><li><span tabindex="0">Мои курсы</span></li><span class="separator"><i class="fa-angle-right fa"></i>
+                             </span><li><span itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb"><a itemprop="url" title="Основы сетевых технологий. Часть 3: Технологии TCP/IP" href="https://learn.dlink.ru/course/view.php?id=122"><span itemprop="title">Основы сетевых технологий. Часть 3: Технологии TCP/IP</span></a></span></li><span class="separator"><i class="fa-angle-right fa"></i>
+                             </span><li><span tabindex="0">Лекция № 9</span></li><span class="separator"><i class="fa-angle-right fa"></i>
+                             </span><li><span itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb"><a itemprop="url" title="Лекция" href="https://learn.dlink.ru/mod/lesson/view.php?id=1378"><span itemprop="title">Протоколы уровня приложений</span></a></span></li></ul></div>
+        <section id="region-main" class="span9 pull-right">
+            <span class="notifications" id="user-notifications"></span><div role="main"><span id="maincontent"></span><h2>Протоколы уровня приложений</h2><a name="maincontent" id="maincontent" title="Начало основного содержимого"></a><h3>9.4.3 Взаимодействие между клиентом и сервером DHCP</h3><div class="box contents"><div class="no-overflow"><p>Для получения сетевых настроек клиент обменивается с сервером серией сообщений (рис. 9.40).</p><br>
+<p style="text-align: center;"><img src="https://learn.dlink.ru/pluginfile.php/34995/mod_lesson/page_contents/4715/image_9_35.png" alt="" role="presentation" class="img-responsive atto_image_button_text-bottom" width="650" height="1020"></p>
+<p style="text-align: center;"><b>Рис. 9.40</b>&nbsp;Временная диаграмма обмена сообщениями DHCP между клиентом и сервером</p><br>
+<p>Рассмотрим подробно последовательность обмена сообщениями.</p>
+<ol>
+    <li><b>Обнаружение DHCP</b>. Клиент начинает процесс в состоянии INIT. Он пытается обнаружить DHCP-серверы в своей локальной подсети и отправляет широковещательное сообщение DHCPDISCOVER (на канальном уровне МАС-адрес назначения FF:FF:FF:FF:FF:FF, на
+        сетевом уровне IP-адрес назначения 255.255.255.255). Поскольку у клиента еще нет IP-адреса, то IP-адрес источника сообщения равен 0.0.0.0, МАС-адрес источника равен МАС-адресу клиента. Сообщение содержит опции, которые включают идентификационную
+        информацию клиента и список запрашиваемых у сервера параметров (маску подсети, IP-адрес шлюза по умолчанию, IP-адрес сервера DNS и д.р.). Если в подсети настроен relay-агент, он может перехватить и перенаправить сообщение DHCP-серверам, находящимся
+        в других подсетях.</li><br>
+    <p style="text-align: center;"><img src="https://learn.dlink.ru/pluginfile.php/34995/mod_lesson/page_contents/4715/image_9_36.png" alt="" role="presentation" class="img-responsive atto_image_button_text-bottom" width="750" height="632"></p>
+    <p style="text-align: center;"><b>Рис. 9.41</b>&nbsp;Сообщение DHCPDISCOVER</p><br>
+    <p>Чтобы определить сеть, в которой находится клиент, и выдать IP-адрес из правильного диапазона серверы DHCP анализируют следующую информацию:</p>
+    <ul>
+        <li>IP-адрес интерфейса, на который пришел запрос.</li>
+        <li>Наличие IP-адреса relay-агента в запросе.</li>
+    </ul>
+    <p>Сервер должен определить, находится ли клиент в той же сети, к которой подключен его интерфейс, или для передачи запроса использовался relay-агент. Когда используется relay-агент, в поле <b>giaddr</b> (Gateway IP Address = Relay agent address) сообщения
+        указан его IP-адрес. Если агент не используется, в этом поле указано значение 0.0.0.0. Далее сервер по IP-адресу интерфейса или relay-агента ищет нужный диапазон. Если диапазон существует, из него выбирается IP-адрес.</p>
+    <p>После отправления сообщения DHCPDISCOVER клиент переходит в состояние SELECTING и ожидает ответы на него.</p>
+    <li><b>Предложение DHCP</b>. Получив сообщение от клиента, каждый сервер определяет требуемую конфигурацию в соответствии с указанными сетевым администратором настройками. При выделении нового адреса, серверы должны проверить, что этот адрес в настоящий
+        момент не используется. После этого они отправляют в ответ клиенту сообщение DHCPOFFER. Оно содержит предлагаемый IP-адрес в поле <b>Your IP Address</b> и другие конфигурационные параметры в поле <b>options</b> (маску подсети, адрес шлюза по умолчанию,
+        адрес DNS-сервера, время аренды и др.). Каждый сервер резервирует предлагаемый адрес до тех пор, пока клиент не примет предложение. Если клиент находится в другой сети, сервер передает сообщение DHCPOFFER через relay-агента. Сообщение DHCPOFFER
+        может отправляться широковещательно на IP-адрес 255.255.255.255, на IP-адрес, выделенный клиенту или на IP-адрес relay-агента, если он используется. Может возникнуть вопрос, как сообщение дойдет до клиента, который еще не получил IP-адрес? В сообщениях
+        DHCPDISCOVER и DHCPOFFER поле <b>chaddr</b> (Сlient MAC address) содержит MAC-адрес клиента. Когда сервер или relay-агент находятся с клиентом в пределах одного широковещательного домена (подключены к одному сегменту сети), они указывают в качестве
+        МАС-адреса назначения сообщения МАС-адрес клиента.</li>
+    <p>Сообщение DHCPDISCOVER содержит номер транзакции <b>Transaction ID</b> (поле xid). Сервер в своем предложении DHCPOFFER должен использовать номер транзакции из сообщения клиента. В противном случае клиент отбросит ответ от сервера, поскольку посчитает,
+        что это ответ другой транзакции.</p><br>
+    <p style="text-align: center;"><img src="https://learn.dlink.ru/pluginfile.php/34995/mod_lesson/page_contents/4715/image_9_37.png" alt="" role="presentation" class="img-responsive atto_image_button_text-bottom" width="561" height="724"></p>
+    <p style="text-align: center;"><b>Рис. 9.42</b>&nbsp;Сообщение DHCPOFFER</p><br>
+    <li><b>Запрос DHCP</b>. Клиент получает одно или несколько сообщений DHCPOFFER от одного или нескольких DHCP-серверов. Если предложений несколько, он выбирает лучшее из них и широковещательно отправляет выбранному серверу сообщение DHCPREQUEST с целью
+        запроса предложенных конфигурационных параметров. Сообщение DHCPREQUEST должно включать опцию <b>Server identifier</b>, которая содержит IP-адрес выбранного сервера и опцию <b>Requested IP address</b>, содержащую предложенный IP-адрес. Широковещательная
+        отправка сообщения гарантирует, что все серверы, отправившие предложения, будут проинформированы о выборе клиента. Если необходимо, это сообщение будет перенаправлено relay-агентом соответствующим серверам. Серверы, которые не были выбраны клиентом,
+        могут отменить резервирование предложенного IP-адреса.</li>
+    <p>После отправки сообщения DHCPREQUEST клиент переходит в состояние REQUESTING и ожидает ответ от выбранного сервера.</p><br>
+    <p style="text-align: center;"><img src="https://learn.dlink.ru/pluginfile.php/34995/mod_lesson/page_contents/4715/image_9_38.png" alt="" role="presentation" class="img-responsive atto_image_button_text-bottom" width="569" height="603"></p>
+    <p style="text-align: center;"><b>Рис. 9.43</b>&nbsp;Сообщение DHCPREQUEST</p><br>
+    <li><b>Подтверждение DHCP</b>. Сервер, выбранный клиентом, сохраняет конфигурационные параметры клиента в постоянной памяти. Он также отправляет клиенту одноадресное подтверждение DHCPACK, содержащее конфигурационные параметры, аналогичные ранее предложенным
+        в сообщении DHCPOFFER. Комбинация МАС-адреса клиента и назначенного ему IP-адреса становятся уникальным идентификатором времени аренды.</li>
+    <p>Когда клиент получает подтверждение DHCPACK, он должен выполнить финальную проверку конфигурационных параметров и установить два таймера — Т1 и Т2. Проверка уникальности IP-адреса в пределах широковещательного домена выполняется путем отправки ARP-запроса
+        на выделенный IP-адрес. Если ответ не получен, значит, адрес в пределах данной подсети уникален. Клиент настраивает сетевой интерфейс в соответствии с полученными параметрами и переходит в состояние BOUND.</p>
+    <p>Если обнаружится, что адрес уже используется, клиент должен отправить серверу сообщение DHCPDECLINE и перезапустить процесс получения конфигурационных параметров, то есть отправить сообщение DHCPDISCOVER через определенное время.</p>
+    <p>Если выбранный сервер не может удовлетворить запрос DHCPREQUEST (например, запрашиваемый адрес уже выделен), он отправляет клиенту отрицательное подтверждение DHCPNAK. После его получения клиент перезапускает процесс получения конфигурационных параметров.</p><br>
+    <p style="text-align: center;"><img src="https://learn.dlink.ru/pluginfile.php/34995/mod_lesson/page_contents/4715/image_9_39.png" alt="" role="presentation" class="img-responsive atto_image_button_text-bottom" width="583" height="653"></p>
+    <p style="text-align: center;"><b>Рис. 9.44</b>&nbsp;Сообщение DHCPACK</p><br>
+</ol>
+<p>Клиент может отказаться от аренды IP-адреса (если он ему больше не нужен), отправив серверу уведомительное сообщение DHCPRELEASE.</p><br>
+<p style="text-align: center;"><img src="https://learn.dlink.ru/pluginfile.php/34995/mod_lesson/page_contents/4715/image_9_40.png" alt="" role="presentation" class="img-responsive atto_image_button_text-bottom" width="589" height="549"></p>
+<p style="text-align: center;"><b>Рис. 9.45</b>&nbsp;Сообщение DHCPRELEASE</p><br>
+<p>Представьте ситуацию, что клиент по какой-то причине перезагрузился, но выделенное время аренды адреса еще не истекло (аренду можно получить в диапазоне от нескольких минут до лет). В этом случае клиенту не требуется проходить весь описанный выше процесс.
+    Он может опустить некоторые шаги.</p>
+<p>Алгоритм повторного использования адреса следующий:</p>
+<ol>
+    <li>Клиент начинает процесс повторного использования адреса в состоянии INIT-REBOOT, а не в INIT. Он отправляет в свою локальную подсеть широковещательный запрос DHCPREQUEST. IP-адрес источника в этом сообщении равен 0.0.0.0. В опции <b>Requested IP address</b>        (запрашиваемый IP-адрес) сообщения клиент указывает назначенный ему ранее IP-адрес. В опции <b>Parameter Request List</b> могут быть указаны дополнительные параметры. Опция <b>Server identifier</b> должна отсутствовать. Для передачи сообщения
+        серверам, находящимся в другой подсети, используется relay-агент.</li><br>
+    <p style="text-align: center;"><img src="https://learn.dlink.ru/pluginfile.php/34995/mod_lesson/page_contents/4715/image_9_41.png" alt="" role="presentation" class="img-responsive atto_image_button_text-bottom" width="750" height="565"></p>
+    <p style="text-align: center;"><b>Рис. 9.46</b>&nbsp;Сообщение DHCPREQUEST, отправляемое при повторном использовании адреса</p><br>
+    <li>Сервер, который знает конфигурационные параметры клиента, посылает ему в ответ сообщение DHCPACK. После его получения клиент проверяет уникальность адреса, и если все в порядке, настраивает на интерфейсе сетевые параметры.</li>
+    <p>Если запрос клиента некорректный или адрес уже используется, сервер отправит ему отрицательное подтверждение DHCPNAK. Если адрес не уникален, клиент отправит серверу сообщение DHCPDECLINE. Сообщения DHCPNAK и DHCPDECLINE потребуют от клиента перезапуска
+        процесса получения конфигурационных параметров.</p><br>
+    <p style="text-align: center;"><img src="https://learn.dlink.ru/pluginfile.php/34995/mod_lesson/page_contents/4715/image_9_42.png" alt="" role="presentation" class="img-responsive atto_image_button_text-bottom" width="750" height="547"></p>
+    <p style="text-align: center;"><b>Рис. 9.47</b>&nbsp;Сообщение DHCPNAK</p><br>
+</ol>
+<p>Клиент хранит два таймера — Т1 и Т2. Таймер Т1 показывает время, через которое клиент попытается продлить у сервера аренду выданного ранее IP-адреса. Если от него не будет получен ответ, то по истечении таймера T2, клиент попытается продлить аренду адреса
+    у любого сервера. Длительность Т1 должна быть меньше, чем Т2.</p>
+<p>По умолчанию таймер Т1 устанавливается равным половине времени аренды. Когда определенное им время истекает, клиент переходит из состояния BOUND в состояние обновления (RENEWING). Следует отметить, что клиент может инициировать обновление времени аренды
+    до истечения таймера Т1.</p>
+<p>Алгоритм обновления времени аренды следующий:</p>
+<ol>
+    <li>Клиент создает и отправляет на уникальный адрес сервера сообщение DHCPREQUEST. Оно содержит IP-адрес клиента в поле <b>Client IP address</b> и время аренды. Опция <b>Server identifier</b> должна в сообщении отсутствовать.Также клиент запоминает локальное
+        время отправки сообщения, которое будет использоваться для вычисления времени окончания аренды.</li>
+    <li>Предположим, что сервер доступен, и он получает сообщение от клиента. Если сервер согласен продлить аренду, он отправляет клиенту сообщение DHCPACK. В противном случае отправляется сообщение DHCPNAK.</li>
+    <li>Когда клиент получает от сервера сообщение DHCPACK, он вычисляет время окончания аренды, обновляет таймеры Т1 и Т2 и переходит в состояние BOUND.</li>
+    <li>Если клиент не получил ответ от сервера, он останется в состоянии RENEWING и будет регулярно отправлять ему сообщения DHCPREQUEST. По истечении времени, определенного таймером Т2 (оно равно 87,5% от времени аренды), клиент переходит в состояние REBINDING.</li>
+    <li>Не получив ответ от сервера, первоначально выдавшего адрес в аренду, клиент отправляет в свою локальную подсеть широковещательный запрос DHCPREQUEST. Он содержит IP-адрес клиента в поле <b>Client IP address</b>.</li>
+    <li>Сервер, который знает время аренды клиента и соглашается ее продлить, посылает ему в ответ сообщение DHCPACK. Если сервер не знает время аренды или не соглашается на продление, он отправляет сообщение DHCPNAK.</li>
+    <li>Когда клиент получает от сервера сообщение DHCPACK, он вычисляет время окончания аренды, обновляет таймеры Т1 и Т2 и переходит в состояние BOUND.</li>
+    <li>Когда клиент получает от сервера сообщение DHCPNAK, он понимает, что аренду продлить нельзя и переходит в состояние INIT.</li>
+    <li>Если время аренды истекло, но клиент не получил сообщение DHCPACK, он переходит в состояние INIT и пытается получить в аренду новый адрес.</li>
+</ol></div></div><div class="box branchbuttoncontainer horizontal"><div class="singlebutton"><form method="post" action="https://learn.dlink.ru/mod/lesson/continue.php"><div><input type="submit" value="Назад" /><input type="hidden" name="id" value="1378" /><input type="hidden" name="pageid" value="4715" /><input type="hidden" name="sesskey" value="3Qm1TFnEp0" /><input type="hidden" name="jumpto" value="-40" /></div></form></div>
+<div class="singlebutton"><form method="post" action="https://learn.dlink.ru/mod/lesson/continue.php"><div><input type="submit" value="Продолжить" /><input type="hidden" name="id" value="1378" /><input type="hidden" name="pageid" value="4715" /><input type="hidden" name="sesskey" value="3Qm1TFnEp0" /><input type="hidden" name="jumpto" value="-1" /></div></form></div></div><div class="box progress_bar"><div>Вы прошли 56% лекции<div><div class="progress"><div class="progress-bar bar" role="progressbar" style="width: 56%" aria-valuenow="56" aria-valuemin="0" aria-valuemax="100">56%</div></div></div></div></div>        </section>
+
+        <aside id="block-region-side-post" class="span3 desktop-first-column block-region" data-blockregion="side-post" data-droptarget="1"><a class="skip skip-block" id="fsb-1" href="#sb-1">Пропустить Меню лекции</a><div class="menu block block_fake" data-block="_fake"><div class="header"><div class="title"><div class="block_action"></div><h2>Меню лекции</h2></div></div><div class="content"><a href="#maincontent" class="accesshide">Пропустить навигацию</a>
+<div class="menuwrapper">
+<ul>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4699">9 Протоколы уровня приложений</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4700">9.1 Протокол Telnet</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4701">9.2 Протокол SSH</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4702">9.2.1 Транспортный протокол SSH</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4703">9.2.2 Протокол аутентификации пользователей SSH</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4704">9.2.3 Протокол соединений SSH</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4705">9.3 Протоколы SSL/TLS</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4706">9.3.1 Архитектура SSL/TLS</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4871">9.3.2 Основные отличия TLS 1.2 и TLS 1.3</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4707">9.3.3 Протокол Change Cipher Spec </a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4708">9.3.4 Протокол Alert</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4709">9.3.5 Сертификаты X.509</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4710">9.3.6 Протокол Handshake в TLS 1.2</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4872">9.3.7 Протокол Handshake в TLS 1.3</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4711">9.3.8 Протокол Record</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4712">9.4 Протокол DHCP</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4713">9.4.1 Архитектура DHCP</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4714">9.4.2 Формат сообщения DHCP</a></li>
+<li class="selected">9.4.3 Взаимодействие между клиентом и сервером DHCP</li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4716">9.4.4 Функционирование relay-агента DHCP</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4717">9.4.5 Опция DHCP Relay Agent Information (Option 82)</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4718">9.4.6 Функция DHCP Local Relay</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4719">9.4.7 Технология DHCP Snooping</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4720">9.5 Протокол DHCPv6</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4721">9.5.1 Типы сообщений DHCPv6</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4722">9.5.2 Уникальный идентификатор DHCP (DUID)</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4723">9.5.3 Ассоциация идентичности (IA)</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4724">9.5.4 Stateful DHCPv6</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4725">9.5.5 Stateless DHCPv6</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4726">9.5.6 DHCPv6 Prefix Delegation</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4727">9.5.7 Опции DHCPv6 Relay Agent</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1378&amp;pageid=4728">9.5.8 Функция DHCPv6 Guard</a></li>
+</ul>
+</div>
+</div></div><span class="skip-block-to" id="sb-1"></span></aside>    </div>
+</div>
+
+
+<footer id="page-footer">
+
+<div id="course-footer"></div>
+                <div class="container blockplace1"><div class="row-fluid"><div class="left-col span12"><a href="https://learn.dlink.ru/local/staticpage/view.php?page=Agr">Соглашение об использовании сайта</a>
+         
+         
+         
+         </div></div></div>    <div class="info container2 clearfix">
+        <div class="container">
+            <div class="row-fluid">
+                <div class="span8">
+D-Link © 2011–2026                </div>
+
+                <div class="span4">
+                    <div class="tool_dataprivacy"><a href="https://learn.dlink.ru/admin/tool/dataprivacy/summary.php">Сводка хранения данных</a></div><a href="https://download.moodle.org/mobile?version=2018120301.04&amp;lang=ru&amp;iosappid=633359593&amp;androidappid=com.moodle.moodlemobile">Скачать мобильное приложение</a>                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+<a class="back-to-top" href="#top" ><i class="fa fa-angle-up "></i></a>
+
+
+
+  <script type="text/javascript">
+//<![CDATA[
+var require = {
+    baseUrl : 'https://learn.dlink.ru/lib/requirejs.php/1727702153/',
+    // We only support AMD modules with an explicit define() statement.
+    enforceDefine: true,
+    skipDataMain: true,
+    waitSeconds : 0,
+
+    paths: {
+        jquery: 'https://learn.dlink.ru/lib/javascript.php/1727702153/lib/jquery/jquery-3.2.1.min',
+        jqueryui: 'https://learn.dlink.ru/lib/javascript.php/1727702153/lib/jquery/ui-1.12.1/jquery-ui.min',
+        jqueryprivate: 'https://learn.dlink.ru/lib/javascript.php/1727702153/lib/requirejs/jquery-private'
+    },
+
+    // Custom jquery config map.
+    map: {
+      // '*' means all modules will get 'jqueryprivate'
+      // for their 'jquery' dependency.
+      '*': { jquery: 'jqueryprivate' },
+      // Stub module for 'process'. This is a workaround for a bug in MathJax (see MDL-60458).
+      '*': { process: 'core/first' },
+
+      // 'jquery-private' wants the real jQuery module
+      // though. If this line was not here, there would
+      // be an unresolvable cyclic dependency.
+      jqueryprivate: { jquery: 'jquery' }
+    }
+};
+
+//]]>
+</script>
+<script type="text/javascript" src="https://learn.dlink.ru/lib/javascript.php/1727702153/lib/requirejs/require.min.js"></script>
+<script type="text/javascript">
+//<![CDATA[
+require(['core/first'], function() {
+;
+require(["media_videojs/loader"], function(loader) {
+    loader.setUp(function(videojs) {
+        videojs.options.flash.swf = "https://learn.dlink.ru/media/player/videojs/videojs/video-js.swf";
+videojs.addLanguage("ru",{
+ "Play": "Воспроизвести",
+ "Pause": "Приостановить",
+ "Current Time": "Текущее время",
+ "Duration Time": "Продолжительность",
+ "Remaining Time": "Оставшееся время",
+ "Stream Type": "Тип потока",
+ "LIVE": "ОНЛАЙН",
+ "Loaded": "Загрузка",
+ "Progress": "Прогресс",
+ "Fullscreen": "Полноэкранный режим",
+ "Non-Fullscreen": "Неполноэкранный режим",
+ "Mute": "Без звука",
+ "Unmute": "Со звуком",
+ "Playback Rate": "Скорость воспроизведения",
+ "Subtitles": "Субтитры",
+ "subtitles off": "Субтитры выкл.",
+ "Captions": "Подписи",
+ "captions off": "Подписи выкл.",
+ "Chapters": "Главы",
+ "Close Modal Dialog": "Закрыть модальное окно",
+ "Descriptions": "Описания",
+ "descriptions off": "описания выкл.",
+ "Audio Track": "Звуковая дорожка",
+ "You aborted the media playback": "Вы прервали воспроизведение видео",
+ "A network error caused the media download to fail part-way.": "Ошибка сети вызвала сбой во время загрузки видео.",
+ "The media could not be loaded, either because the server or network failed or because the format is not supported.": "Невозможно загрузить видео из-за сетевого или серверного сбоя либо формат не поддерживается.",
+ "The media playback was aborted due to a corruption problem or because the media used features your browser did not support.": "Воспроизведение видео было приостановлено из-за повреждения либо в связи с тем, что видео использует функции, неподдерживаемые вашим браузером.",
+ "No compatible source was found for this media.": "Совместимые источники для этого видео отсутствуют.",
+ "The media is encrypted and we do not have the keys to decrypt it.": "Видео в зашифрованном виде, и у нас нет ключей для расшифровки.",
+ "Play Video": "Воспроизвести видео",
+ "Close": "Закрыть",
+ "Modal Window": "Модальное окно",
+ "This is a modal window": "Это модальное окно.",
+ "This modal can be closed by pressing the Escape key or activating the close button.": "Модальное окно можно закрыть нажав Esc или кнопку закрытия окна.",
+ ", opens captions settings dialog": ", откроется диалог настройки подписей",
+ ", opens subtitles settings dialog": ", откроется диалог настройки субтитров",
+ ", opens descriptions settings dialog": ", откроется диалог настройки описаний",
+ ", selected": ", выбрано"
+});
+
+    });
+});;
+require(["theme_adaptable/bsoptions"], function(amd) { amd.init(false); });;
+require(["block_settings/settingsblock"], function(amd) { amd.init("3787", null); });;
+
+require(['core/yui'], function(Y) {
+    M.util.init_skiplink(Y);
+});
+;
+
+require(['jquery', 'message_popup/notification_popover_controller'], function($, controller) {
+    var container = $('#nav-notification-popover-container');
+    var controller = new controller(container);
+    controller.registerEventListeners();
+    controller.registerListNavigationEventListeners();
+});
+;
+require(["core/log"], function(amd) { amd.setConfig({"level":"warn"}); });;
+require(["core/page_global"], function(amd) { amd.init(); });
+});
+//]]>
+</script>
+<script type="text/javascript" src="https://learn.dlink.ru/theme/javascript.php/adaptable/1783943186/footer"></script>
+<script type="text/javascript">
+//<![CDATA[
+M.str = {"moodle":{"lastmodified":"\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0435\u0435 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0435","name":"\u041d\u0430\u0437\u0432\u0430\u043d\u0438\u0435","error":"\u041e\u0448\u0438\u0431\u043a\u0430","info":"\u0418\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u044f","yes":"\u0414\u0430","no":"\u041d\u0435\u0442","ok":"OK","cancel":"\u041e\u0442\u043c\u0435\u043d\u0430","confirm":"\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044c","areyousure":"\u0412\u044b \u0443\u0432\u0435\u0440\u0435\u043d\u044b?","closebuttontitle":"\u0417\u0430\u043a\u0440\u044b\u0442\u044c","unknownerror":"\u041d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u0430\u044f \u043e\u0448\u0438\u0431\u043a\u0430"},"repository":{"type":"\u0422\u0438\u043f","size":"\u0420\u0430\u0437\u043c\u0435\u0440","invalidjson":"\u041d\u0435\u0432\u0435\u0440\u043d\u0430\u044f \u0441\u0442\u0440\u043e\u043a\u0430 JSON","nofilesattached":"\u041d\u0435 \u043f\u0440\u0438\u043a\u0440\u0435\u043f\u043b\u0435\u043d \u043d\u0438 \u043e\u0434\u0438\u043d \u0444\u0430\u0439\u043b","filepicker":"\u0412\u044b\u0431\u043e\u0440 \u0444\u0430\u0439\u043b\u0430","logout":"\u0412\u044b\u0445\u043e\u0434","nofilesavailable":"\u041d\u0435\u0442 \u043d\u0438 \u043e\u0434\u043d\u043e\u0433\u043e \u0444\u0430\u0439\u043b\u0430","norepositoriesavailable":"\u041a \u0441\u043e\u0436\u0430\u043b\u0435\u043d\u0438\u044e, \u043d\u0438 \u043e\u0434\u043d\u043e \u0438\u0437 \u0412\u0430\u0448\u0438\u0445 \u0442\u0435\u043a\u0443\u0449\u0438\u0445 \u0445\u0440\u0430\u043d\u0438\u043b\u0438\u0449 \u0444\u0430\u0439\u043b\u043e\u0432 \u043d\u0435 \u043c\u043e\u0436\u0435\u0442 \u0432\u0435\u0440\u043d\u0443\u0442\u044c \u0444\u0430\u0439\u043b\u044b \u0432 \u0437\u0430\u043f\u0440\u0430\u0448\u0438\u0432\u0430\u0435\u043c\u043e\u043c \u0444\u043e\u0440\u043c\u0430\u0442\u0435.","fileexistsdialogheader":"\u0424\u0430\u0439\u043b \u0441\u043e\u0437\u0434\u0430\u043d","fileexistsdialog_editor":"\u0424\u0430\u0439\u043b \u0441 \u044d\u0442\u0438\u043c \u0438\u043c\u0435\u043d\u0435\u043c \u0443\u0436\u0435 \u0431\u044b\u043b \u043f\u0440\u0438\u043a\u0440\u0435\u043f\u043b\u0435\u043d \u043a \u0440\u0435\u0434\u0430\u043a\u0442\u0438\u0440\u0443\u0435\u043c\u043e\u043c\u0443 \u0442\u0435\u043a\u0441\u0442\u0443","fileexistsdialog_filemanager":"\u0424\u0430\u0439\u043b \u0441 \u044d\u0442\u0438\u043c \u0438\u043c\u0435\u043d\u0435\u043c \u0443\u0436\u0435 \u0431\u044b\u043b \u043f\u0440\u0438\u043a\u0440\u0435\u043f\u043b\u0435\u043d","renameto":"\u041f\u0435\u0440\u0435\u0438\u043c\u0435\u043d\u043e\u0432\u0430\u0442\u044c \u0432 \u00ab{$a}\u00bb","referencesexist":"\u0415\u0441\u0442\u044c \u043f\u0441\u0435\u0432\u0434\u043e\u043d\u0438\u043c\u044b\/\u044f\u0440\u043b\u044b\u043a\u0438 \u0444\u0430\u0439\u043b\u043e\u0432 ({$a}), \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u044e\u0442 \u044d\u0442\u043e\u0442 \u0444\u0430\u0439\u043b \u0432 \u043a\u0430\u0447\u0435\u0441\u0442\u0432\u0435 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0430","select":"\u0412\u044b\u0431\u0440\u0430\u0442\u044c"},"admin":{"confirmdeletecomments":"\u0412\u044b \u0443\u0432\u0435\u0440\u0435\u043d\u044b \u0432 \u0442\u043e\u043c, \u0447\u0442\u043e \u0441\u043e\u0431\u0438\u0440\u0430\u0435\u0442\u0435\u0441\u044c \u0443\u0434\u0430\u043b\u0438\u0442\u044c \u043a\u043e\u043c\u043c\u0435\u043d\u0442\u0430\u0440\u0438\u0438?","confirmation":"\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u0438\u0435"}};
+//]]>
+</script>
+<script type="text/javascript">
+//<![CDATA[
+(function() {Y.use("moodle-filter_glossary-autolinker",function() {M.filter_glossary.init_filter_autolinking({"courseid":0});
+});
+Y.use("moodle-filter_mathjaxloader-loader",function() {M.filter_mathjaxloader.configure({"mathjaxconfig":"\nMathJax.Hub.Config({\n    config: [\"Accessible.js\", \"Safe.js\"],\n    errorSettings: { message: [\"!\"] },\n    skipStartupTypeset: true,\n    messageStyle: \"none\"\n});\n","lang":"ru"});
+});
+M.util.help_popups.setup(Y);
+ M.util.js_pending('random6b0de3ff140ff3'); Y.on('domready', function() { M.util.js_complete("init");  M.util.js_complete('random6b0de3ff140ff3'); });
+})();
+//]]>
+</script>
+
+</div>
+
+
+</body>
+</html>

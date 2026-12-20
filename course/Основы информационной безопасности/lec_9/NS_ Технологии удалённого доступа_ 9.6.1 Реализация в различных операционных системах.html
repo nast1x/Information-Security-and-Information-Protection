@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html  dir="ltr" lang="ru" xml:lang="ru">
+<head>
+    <title>NS: Технологии удалённого доступа: 9.6.1 Реализация в различных операционных системах</title>
+    <link rel="icon" href="//learn.dlink.ru/pluginfile.php/1/theme_adaptable/favicon/1783943186/d_white_bckg_%23009688.png" />
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="keywords" content="moodle, NS: Технологии удалённого доступа: 9.6.1 Реализация в различных операционных системах" />
+<link rel="stylesheet" type="text/css" href="https://learn.dlink.ru/theme/yui_combo.php?rollup/3.17.2/yui-moodlesimple-min.css" /><script id="firstthemesheet" type="text/css">/** Required in order to fix style inclusion problems in IE with YUI **/</script><link rel="stylesheet" type="text/css" href="https://learn.dlink.ru/theme/styles.php/adaptable/1783943186_1/all" />
+<script type="text/javascript">
+//<![CDATA[
+var M = {}; M.yui = {};
+M.pageloadstarttime = new Date();
+M.cfg = {"wwwroot":"https:\/\/learn.dlink.ru","sesskey":"ktDgd0aYC7","themerev":"1783943186","slasharguments":1,"theme":"adaptable","iconsystemmodule":"core\/icon_system_standard","jsrev":"1727702153","admin":"admin","svgicons":true,"usertimezone":"UTC+3","contextid":84667};var yui1ConfigFn = function(me) {if(/-skin|reset|fonts|grids|base/.test(me.name)){me.type='css';me.path=me.path.replace(/\.js/,'.css');me.path=me.path.replace(/\/yui2-skin/,'/assets/skins/sam/yui2-skin')}};
+var yui2ConfigFn = function(me) {var parts=me.name.replace(/^moodle-/,'').split('-'),component=parts.shift(),module=parts[0],min='-min';if(/-(skin|core)$/.test(me.name)){parts.pop();me.type='css';min=''}
+if(module){var filename=parts.join('-');me.path=component+'/'+module+'/'+filename+min+'.'+me.type}else{me.path=component+'/'+component+'.'+me.type}};
+YUI_config = {"debug":false,"base":"https:\/\/learn.dlink.ru\/lib\/yuilib\/3.17.2\/","comboBase":"https:\/\/learn.dlink.ru\/theme\/yui_combo.php?","combine":false,"filter":null,"insertBefore":"firstthemesheet","groups":{"yui2":{"base":"https:\/\/learn.dlink.ru\/lib\/yuilib\/2in3\/2.9.0\/build\/","comboBase":"https:\/\/learn.dlink.ru\/theme\/yui_combo.php?","combine":false,"ext":false,"root":"2in3\/2.9.0\/build\/","patterns":{"yui2-":{"group":"yui2","configFn":yui1ConfigFn}}},"moodle":{"name":"moodle","base":"https:\/\/learn.dlink.ru\/theme\/yui_combo.php?m\/1727702153\/","combine":false,"comboBase":"https:\/\/learn.dlink.ru\/theme\/yui_combo.php?","ext":false,"root":"m\/1727702153\/","patterns":{"moodle-":{"group":"moodle","configFn":yui2ConfigFn}},"filter":null,"modules":{"moodle-core-chooserdialogue":{"requires":["base","panel","moodle-core-notification"]},"moodle-core-notification":{"requires":["moodle-core-notification-dialogue","moodle-core-notification-alert","moodle-core-notification-confirm","moodle-core-notification-exception","moodle-core-notification-ajaxexception"]},"moodle-core-notification-dialogue":{"requires":["base","node","panel","escape","event-key","dd-plugin","moodle-core-widget-focusafterclose","moodle-core-lockscroll"]},"moodle-core-notification-alert":{"requires":["moodle-core-notification-dialogue"]},"moodle-core-notification-confirm":{"requires":["moodle-core-notification-dialogue"]},"moodle-core-notification-exception":{"requires":["moodle-core-notification-dialogue"]},"moodle-core-notification-ajaxexception":{"requires":["moodle-core-notification-dialogue"]},"moodle-core-dragdrop":{"requires":["base","node","io","dom","dd","event-key","event-focus","moodle-core-notification"]},"moodle-core-formchangechecker":{"requires":["base","event-focus","moodle-core-event"]},"moodle-core-dock":{"requires":["base","node","event-custom","event-mouseenter","event-resize","escape","moodle-core-dock-loader","moodle-core-event"]},"moodle-core-dock-loader":{"requires":["escape"]},"moodle-core-languninstallconfirm":{"requires":["base","node","moodle-core-notification-confirm","moodle-core-notification-alert"]},"moodle-core-actionmenu":{"requires":["base","event","node-event-simulate"]},"moodle-core-maintenancemodetimer":{"requires":["base","node"]},"moodle-core-lockscroll":{"requires":["plugin","base-build"]},"moodle-core-popuphelp":{"requires":["moodle-core-tooltip"]},"moodle-core-event":{"requires":["event-custom"]},"moodle-core-blocks":{"requires":["base","node","io","dom","dd","dd-scroll","moodle-core-dragdrop","moodle-core-notification"]},"moodle-core-tooltip":{"requires":["base","node","io-base","moodle-core-notification-dialogue","json-parse","widget-position","widget-position-align","event-outside","cache-base"]},"moodle-core-checknet":{"requires":["base-base","moodle-core-notification-alert","io-base"]},"moodle-core-handlebars":{"condition":{"trigger":"handlebars","when":"after"}},"moodle-core_availability-form":{"requires":["base","node","event","event-delegate","panel","moodle-core-notification-dialogue","json"]},"moodle-backup-backupselectall":{"requires":["node","event","node-event-simulate","anim"]},"moodle-backup-confirmcancel":{"requires":["node","node-event-simulate","moodle-core-notification-confirm"]},"moodle-course-management":{"requires":["base","node","io-base","moodle-core-notification-exception","json-parse","dd-constrain","dd-proxy","dd-drop","dd-delegate","node-event-delegate"]},"moodle-course-dragdrop":{"requires":["base","node","io","dom","dd","dd-scroll","moodle-core-dragdrop","moodle-core-notification","moodle-course-coursebase","moodle-course-util"]},"moodle-course-formatchooser":{"requires":["base","node","node-event-simulate"]},"moodle-course-modchooser":{"requires":["moodle-core-chooserdialogue","moodle-course-coursebase"]},"moodle-course-categoryexpander":{"requires":["node","event-key"]},"moodle-course-util":{"requires":["node"],"use":["moodle-course-util-base"],"submodules":{"moodle-course-util-base":{},"moodle-course-util-section":{"requires":["node","moodle-course-util-base"]},"moodle-course-util-cm":{"requires":["node","moodle-course-util-base"]}}},"moodle-form-passwordunmask":{"requires":[]},"moodle-form-shortforms":{"requires":["node","base","selector-css3","moodle-core-event"]},"moodle-form-showadvanced":{"requires":["node","base","selector-css3"]},"moodle-form-dateselector":{"requires":["base","node","overlay","calendar"]},"moodle-question-searchform":{"requires":["base","node"]},"moodle-question-qbankmanager":{"requires":["node","selector-css3"]},"moodle-question-chooser":{"requires":["moodle-core-chooserdialogue"]},"moodle-question-preview":{"requires":["base","dom","event-delegate","event-key","core_question_engine"]},"moodle-availability_completion-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-availability_date-form":{"requires":["base","node","event","io","moodle-core_availability-form"]},"moodle-availability_grade-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-availability_group-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-availability_grouping-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-availability_profile-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-mod_assign-history":{"requires":["node","transition"]},"moodle-mod_bigbluebuttonbn-broker":{"requires":["base","node","datasource-get","datasource-jsonschema","datasource-polling","moodle-core-notification"]},"moodle-mod_bigbluebuttonbn-recordings":{"requires":["base","node","datasource-get","datasource-jsonschema","datasource-polling","moodle-core-notification"]},"moodle-mod_bigbluebuttonbn-imports":{"requires":["base","node"]},"moodle-mod_bigbluebuttonbn-rooms":{"requires":["base","node","datasource-get","datasource-jsonschema","datasource-polling","moodle-core-notification"]},"moodle-mod_bigbluebuttonbn-modform":{"requires":["base","node"]},"moodle-mod_forum-subscriptiontoggle":{"requires":["base-base","io-base"]},"moodle-mod_quiz-quizbase":{"requires":["base","node"]},"moodle-mod_quiz-toolboxes":{"requires":["base","node","event","event-key","io","moodle-mod_quiz-quizbase","moodle-mod_quiz-util-slot","moodle-core-notification-ajaxexception"]},"moodle-mod_quiz-dragdrop":{"requires":["base","node","io","dom","dd","dd-scroll","moodle-core-dragdrop","moodle-core-notification","moodle-mod_quiz-quizbase","moodle-mod_quiz-util-base","moodle-mod_quiz-util-page","moodle-mod_quiz-util-slot","moodle-course-util"]},"moodle-mod_quiz-repaginate":{"requires":["base","event","node","io","moodle-core-notification-dialogue"]},"moodle-mod_quiz-questionchooser":{"requires":["moodle-core-chooserdialogue","moodle-mod_quiz-util","querystring-parse"]},"moodle-mod_quiz-util":{"requires":["node","moodle-core-actionmenu"],"use":["moodle-mod_quiz-util-base"],"submodules":{"moodle-mod_quiz-util-base":{},"moodle-mod_quiz-util-slot":{"requires":["node","moodle-mod_quiz-util-base"]},"moodle-mod_quiz-util-page":{"requires":["node","moodle-mod_quiz-util-base"]}}},"moodle-mod_quiz-autosave":{"requires":["base","node","event","event-valuechange","node-event-delegate","io-form"]},"moodle-mod_quiz-modform":{"requires":["base","node","event"]},"moodle-message_airnotifier-toolboxes":{"requires":["base","node","io"]},"moodle-filter_glossary-autolinker":{"requires":["base","node","io-base","json-parse","event-delegate","overlay","moodle-core-event","moodle-core-notification-alert","moodle-core-notification-exception","moodle-core-notification-ajaxexception"]},"moodle-filter_mathjaxloader-loader":{"requires":["moodle-core-event"]},"moodle-editor_atto-editor":{"requires":["node","transition","io","overlay","escape","event","event-simulate","event-custom","node-event-html5","node-event-simulate","yui-throttle","moodle-core-notification-dialogue","moodle-core-notification-confirm","moodle-editor_atto-rangy","handlebars","timers","querystring-stringify"]},"moodle-editor_atto-plugin":{"requires":["node","base","escape","event","event-outside","handlebars","event-custom","timers","moodle-editor_atto-menu"]},"moodle-editor_atto-menu":{"requires":["moodle-core-notification-dialogue","node","event","event-custom"]},"moodle-editor_atto-rangy":{"requires":[]},"moodle-report_eventlist-eventfilter":{"requires":["base","event","node","node-event-delegate","datatable","autocomplete","autocomplete-filters"]},"moodle-report_loglive-fetchlogs":{"requires":["base","event","node","io","node-event-delegate"]},"moodle-gradereport_grader-gradereporttable":{"requires":["base","node","event","handlebars","overlay","event-hover"]},"moodle-gradereport_history-userselector":{"requires":["escape","event-delegate","event-key","handlebars","io-base","json-parse","moodle-core-notification-dialogue"]},"moodle-tool_capability-search":{"requires":["base","node"]},"moodle-tool_lp-dragdrop-reorder":{"requires":["moodle-core-dragdrop"]},"moodle-tool_monitor-dropdown":{"requires":["base","event","node"]},"moodle-assignfeedback_editpdf-editor":{"requires":["base","event","node","io","graphics","json","event-move","event-resize","transition","querystring-stringify-simple","moodle-core-notification-dialog","moodle-core-notification-alert","moodle-core-notification-exception","moodle-core-notification-ajaxexception"]},"moodle-atto_accessibilitychecker-button":{"requires":["color-base","moodle-editor_atto-plugin"]},"moodle-atto_accessibilityhelper-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_align-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_bold-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_charmap-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_clear-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_collapse-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_emoticon-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_equation-button":{"requires":["moodle-editor_atto-plugin","moodle-core-event","io","event-valuechange","tabview","array-extras"]},"moodle-atto_html-codemirror":{"requires":["moodle-atto_html-codemirror-skin"]},"moodle-atto_html-button":{"requires":["promise","moodle-editor_atto-plugin","moodle-atto_html-beautify","moodle-atto_html-codemirror","event-valuechange"]},"moodle-atto_html-beautify":{},"moodle-atto_image-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_indent-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_italic-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_link-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_managefiles-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_managefiles-usedfiles":{"requires":["node","escape"]},"moodle-atto_media-button":{"requires":["moodle-editor_atto-plugin","moodle-form-shortforms"]},"moodle-atto_noautolink-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_orderedlist-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_recordrtc-button":{"requires":["moodle-editor_atto-plugin","moodle-atto_recordrtc-recording"]},"moodle-atto_recordrtc-recording":{"requires":["moodle-atto_recordrtc-button"]},"moodle-atto_rtl-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_strike-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_subscript-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_superscript-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_table-button":{"requires":["moodle-editor_atto-plugin","moodle-editor_atto-menu","event","event-valuechange"]},"moodle-atto_title-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_underline-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_undo-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_unorderedlist-button":{"requires":["moodle-editor_atto-plugin"]}}},"gallery":{"name":"gallery","base":"https:\/\/learn.dlink.ru\/lib\/yuilib\/gallery\/","combine":false,"comboBase":"https:\/\/learn.dlink.ru\/theme\/yui_combo.php?","ext":false,"root":"gallery\/1727702153\/","patterns":{"gallery-":{"group":"gallery"}}}},"modules":{"core_filepicker":{"name":"core_filepicker","fullpath":"https:\/\/learn.dlink.ru\/lib\/javascript.php\/1727702153\/repository\/filepicker.js","requires":["base","node","node-event-simulate","json","async-queue","io-base","io-upload-iframe","io-form","yui2-treeview","panel","cookie","datatable","datatable-sort","resize-plugin","dd-plugin","escape","moodle-core_filepicker","moodle-core-notification-dialogue"]},"core_comment":{"name":"core_comment","fullpath":"https:\/\/learn.dlink.ru\/lib\/javascript.php\/1727702153\/comment\/comment.js","requires":["base","io-base","node","json","yui2-animation","overlay","escape"]},"mathjax":{"name":"mathjax","fullpath":"https:\/\/cdnjs.cloudflare.com\/ajax\/libs\/mathjax\/2.7.2\/MathJax.js?delayStartupUntil=configured"}}};
+M.yui.loader = {modules: {}};
+
+//]]>
+</script>
+    <!-- CSS print media -->
+    <link rel="stylesheet" type="text/css" href="https://learn.dlink.ru/theme/adaptable/style/print.css" media="print">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Twitter Card data -->
+    <meta name="twitter:card" value="summary">
+    <meta name="twitter:site" value="Портал дистанционного обучения D-Link" />
+    <meta name="twitter:title" value="NS: Технологии удалённого доступа: 9.6.1 Реализация в различных операционных системах" />
+
+    <!-- Open Graph data -->
+    <meta property="og:title" content="NS: Технологии удалённого доступа: 9.6.1 Реализация в различных операционных системах" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://learn.dlink.ru" />
+    <meta name="og:site_name" value="Портал дистанционного обучения D-Link" />
+
+    <!-- Chrome, Firefox OS and Opera on Android -->
+    <meta name="theme-color" content="#009688" />
+
+    <!-- Windows Phone -->
+    <meta name="msapplication-navbutton-color" content="#009688" />
+
+    <!-- iOS Safari -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="#009688" />
+
+    <!-- Load FA icons -->
+    <link rel="stylesheet" href="https://learn.dlink.ru/theme/adaptable/style/font-awesome.min.css">
+
+        <!-- Load Google Fonts -->
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,400i&subset=latin,'
+    rel='stylesheet'
+    type='text/css'>
+    
+            <link href='https://fonts.googleapis.com/css?family=Roboto+Slab:400,400i&subset=latin,'
+        rel='stylesheet'
+        type='text/css'>
+    
+            <link href='https://fonts.googleapis.com/css?family=Audiowide:400,400i&subset=latin,'
+        rel='stylesheet'
+        type='text/css'>
+    </head>
+
+<body  id="page-mod-lesson-view" class="format-topics  path-mod path-mod-lesson chrome dir-ltr lang-ru yui-skin-sam yui3-skin-sam learn-dlink-ru pagelayout-incourse course-163 context-84667 cmid-1891 category-2 two-column nozoom has-region-side-post used-region-side-post has-region-course-section-a empty-region-course-section-a side-post-only">
+
+<div class="skiplinks">
+    <a href="#maincontent" class="skip">Перейти к основному содержанию</a>
+</div><script type="text/javascript" src="https://learn.dlink.ru/theme/yui_combo.php?rollup/3.17.2/yui-moodlesimple-min.js"></script><script type="text/javascript" src="https://learn.dlink.ru/theme/jquery.php/core/jquery-3.2.1.min.js"></script>
+<script type="text/javascript" src="https://learn.dlink.ru/theme/jquery.php/theme_adaptable/pace-min.js"></script>
+<script type="text/javascript" src="https://learn.dlink.ru/theme/jquery.php/theme_adaptable/jquery-flexslider-min.js"></script>
+<script type="text/javascript" src="https://learn.dlink.ru/theme/jquery.php/theme_adaptable/tickerme.js"></script>
+<script type="text/javascript" src="https://learn.dlink.ru/theme/jquery.php/theme_adaptable/jquery-easing-min.js"></script>
+<script type="text/javascript" src="https://learn.dlink.ru/theme/jquery.php/theme_adaptable/adaptable.js"></script>
+<script type="text/javascript" src="https://learn.dlink.ru/lib/javascript.php/1727702153/lib/javascript-static.js"></script>
+<script type="text/javascript">
+//<![CDATA[
+document.body.className += ' jsenabled';
+//]]>
+</script>
+
+
+<div id="page" class="container-fluid nofull showblockicons">
+
+    <header id="page-header-wrapper"  >
+    <div id="above-header">
+        <div class="clearfix container userhead">
+            <div class="pull-left">
+                <ul class="usermenu2 nav navbar-nav navbar-right"></ul>            </div>
+
+            <div class="headermenu row">
+        <div class="dropdown secondone">
+            <a class="dropdown-toggle usermendrop" data-toggle="dropdown">
+
+<img src="https://learn.dlink.ru/theme/image.php/adaptable/core/1783943186/u/f1" alt="Изображение пользователя Анастасия  Рассказова" title="Изображение пользователя Анастасия  Рассказова" class="userpicture defaultuserpic" width="80" height="80" />Анастасия  Рассказова                <span class="fa fa-angle-down"></span>
+            </a>
+
+    <ul class="dropdown-menu usermen" role="menu">
+
+<li><a href="https://learn.dlink.ru/user/profile.php" title="Просмотр профиля"><i class="fa fa-user"></i>Просмотр профиля</a></li><li><a href="https://learn.dlink.ru/grade/report/overview/index.php" title="Оценки"><i class="fa fa-list-alt"></i>Оценки</a></li><li><a href="https://learn.dlink.ru/login/logout.php?sesskey=ktDgd0aYC7" title="Выход"><i class="fa fa-sign-out"></i>Выход</a></li>
+    </ul>
+</div>
+</div>
+
+<div style="float: right; position: relative; display: inline; margin-left: 15px; height:20px;">
+</div>
+
+<div class="popover-region collapsed popover-region-notifications"
+    id="nav-notification-popover-container" data-userid="67836"
+    data-region="popover-region">
+    <div class="popover-region-toggle nav-link"
+        data-region="popover-region-toggle"
+        aria-role="button"
+        aria-controls="popover-region-container-6afd87d09b8796afd87d0984ed2"
+        aria-haspopup="true"
+        aria-label="Показать окно без новых уведомлений"
+        tabindex="0">
+                <img class="icon " alt="Уведомления" title="Уведомления" src="https://learn.dlink.ru/theme/image.php/adaptable/core/1783943186/i/notifications" />
+        <div class="count-container hidden" data-region="count-container">0</div>
+
+    </div>
+    <div 
+        id="popover-region-container-6afd87d09b8796afd87d0984ed2"
+        class="popover-region-container"
+        data-region="popover-region-container"
+        aria-expanded="false"
+        aria-hidden="true"
+        aria-label="Окно уведомления"
+        role="region">
+        <div class="popover-region-header-container">
+            <h3 class="popover-region-header-text" data-region="popover-region-header-text">Уведомления</h3>
+            <div class="popover-region-header-actions" data-region="popover-region-header-actions">        <a class="mark-all-read-button"
+           href="#"
+           title="Пометить все прочитанным"
+           data-action="mark-all-read"
+           role="button">
+            <span class="normal-icon"><img class="icon " alt="Пометить все прочитанным" title="Пометить все прочитанным" src="https://learn.dlink.ru/theme/image.php/adaptable/core/1783943186/t/markasread" /></span>
+            <span class="loading-icon icon-no-margin"><img class="icon " alt="Загрузка" title="Загрузка" src="https://learn.dlink.ru/theme/image.php/adaptable/core/1783943186/i/loading" /></span>
+        </a>
+        <a href="https://learn.dlink.ru/message/notificationpreferences.php?userid=67836"
+           title="Настройка уведомлений">
+            <img class="icon " alt="Настройка уведомлений" title="Настройка уведомлений" src="https://learn.dlink.ru/theme/image.php/adaptable/core/1783943186/i/settings" />
+        </a>
+</div>
+        </div>
+        <div class="popover-region-content-container" data-region="popover-region-content-container">
+            <div class="popover-region-content" data-region="popover-region-content">
+                        <div class="all-notifications"
+            data-region="all-notifications"
+            role="log"
+            aria-busy="false"
+            aria-atomic="false"
+            aria-relevant="additions"></div>
+        <div class="empty-message" tabindex="0" data-region="empty-message">Уведомлений нет</div>
+
+            </div>
+            <span class="loading-icon icon-no-margin"><img class="icon " alt="Загрузка" title="Загрузка" src="https://learn.dlink.ru/theme/image.php/adaptable/core/1783943186/i/loading" /></span>
+        </div>
+                <a class="see-all-link"
+                    href="https://learn.dlink.ru/message/output/popup/notifications.php">
+                    <div class="popover-region-footer-container">
+                        <div class="popover-region-seeall-text">Смотреть все</div>
+                    </div>
+                </a>
+    </div>
+</div>    </div>
+</div>
+
+
+
+<div id="page-header" class="clearfix container">
+
+<div id="logocontainer"><a href=https://learn.dlink.ru><img src=//learn.dlink.ru/pluginfile.php/1/theme_adaptable/logo/1783943186/dlink_white.png alt="logo" id="logo" /></a></div><div id="sitetitle">         
+         </div>
+            <div class="socialbox pull-right">
+                <div class="socialbox"></div>            </div>
+            
+    
+        <div id="course-header">
+                    </div>
+    </div>
+
+
+    <div id="navwrap">
+        <div class="container">
+            <div class="navbar">
+                <nav role="navigation" class="navbar-inner">
+                    <div class="container-fluid">
+                        <a class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </a>
+                        <div class="nav-collapse collapse ">
+                            <ul class="nav navbar-nav"><li><a title="Курсы" href="http://learn.dlink.ru/course/index.php">Курсы</a></li><li><a title="Новости" href="http://learn.dlink.ru/mod/forum/view.php?id=16">Новости</a></li><li class="dropdown"><a href="#cm_submenu_1" class="dropdown-toggle" data-toggle="dropdown" title="Полезные ссылки">Полезные ссылки</a><ul class="dropdown-menu"><li><a title="Проектирование сетей Wi-Fi" href="https://www.dlink.ru/tools/wi-fi/">Проектирование сетей Wi-Fi</a></li><li><a title="Облачный сервис mydlink" href="https://ru.mydlink.com/entrance">Облачный сервис mydlink</a></li></ul></ul>
+        <ul class="nav pull-right">
+           <li class="hbl">
+               <a href="javascript:void(0);" class="moodlezoom" title="Скрыть блоки">
+                   <i class="fa fa-indent fa-lg"></i>
+               <span class="zoomdesc">Скрыть блоки</span>
+           </a>
+       </li>
+       <li class="sbl">
+               <a href="javascript:void(0);" class="moodlezoom" title="Показать блоки">
+               <i class="fa fa-outdent fa-lg"></i>
+               <span class="zoomdesc">Показать блоки</span>
+           </a>
+       </li>
+        <li class="hbll">
+            <a href="javascript:void(0);" class="moodlewidth" title="Во весь экран">
+                <i class="fa fa-expand fa-lg"></i>
+                <span class="zoomdesc">Во весь экран</span>
+            </a>
+        </li>
+        <li class="sbll">
+            <a href="javascript:void(0);" class="moodlewidth" title="Стандартный вид">
+                <i class="fa fa-compress fa-lg"></i>
+                <span class="zoomdesc">Стандартный вид</span>
+            </a>
+            </li>
+        </ul>
+                            <div id="edittingbutton" class="pull-right breadcrumb-button">
+                                                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+</header>
+
+
+<div class="container outercont">
+    <div id="page-content" class="row-fluid">
+        <div id="page-navbar" class="span12"><ul class="breadcrumb"><li><a href="https://learn.dlink.ru/"><i title="Главная" class="fa fa-home fa-lg"></i></a></li><span class="separator"><i class="fa-angle-right fa"></i>
+                             </span><li><span tabindex="0">Мои курсы</span></li><span class="separator"><i class="fa-angle-right fa"></i>
+                             </span><li><span itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb"><a itemprop="url" title="Основы информационной безопасности" href="https://learn.dlink.ru/course/view.php?id=163"><span itemprop="title">Основы информационной безопасности</span></a></span></li><span class="separator"><i class="fa-angle-right fa"></i>
+                             </span><li><span tabindex="0">Лекция № 9</span></li><span class="separator"><i class="fa-angle-right fa"></i>
+                             </span><li><span itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb"><a itemprop="url" title="Лекция" href="https://learn.dlink.ru/mod/lesson/view.php?id=1891"><span itemprop="title">Технологии удалённого доступа</span></a></span></li></ul></div>
+        <section id="region-main" class="span9 pull-right">
+            <span class="notifications" id="user-notifications"></span><div role="main"><span id="maincontent"></span><h2>Технологии удалённого доступа</h2><a name="maincontent" id="maincontent" title="Начало основного содержимого"></a><h3>9.6.1 Реализация в различных операционных системах</h3><div class="box contents"><div class="no-overflow"><p>Реализация WireGuard различается в разных операционных системах, что обусловлено архитектурными ограничениями и политиками безопасности платформ.</p>
+<p>В ядре Linux (начиная с версии 5.6) WireGuard реализован как драйвер виртуального сетевого устройства, работающий полностью в пространстве ядра. Эта реализация обеспечивает два ключевых преимущества:</p>
+<ul>
+<li>Высокая производительность: пакеты обрабатываются непосредственно в ядре, без переходов между пространством ядра и пользовательским пространством.</li>
+<li>Глубокая интеграция с сетевым стеком: интерфейс становится полноправной частью сетевого стека ОС.</li>
+</ul><br>
+<p>В операционных системах FreeBSD, Windows, macOS протокол WireGuard также реализован на уровне ядра или через специализированные драйверы, обеспечивая аналогичные преимущества.</p>
+<p>На iOS и Android реализация WireGuard имеет принципиальные отличия, обусловленные ограничениями мобильных операционных систем.</p>
+<p>В соответствии с политиками безопасности Apple, которые запрещают загрузку сторонних модулей ядра, WireGuard для iOS полностью реализован в пользовательском пространстве. Приложение использует специальный фреймворк Network Extension, предоставляемый iOS для реализации VPN-функциональности. Этот фреймворк создаёт виртуальный интерфейс и доставляет пакеты приложению WireGuard для обработки. Для взаимодействия с сетевым стеком используется встроенный в iOS TUN-драйвер, который передаёт пакеты между ядром и пользовательским пространством. Такая архитектура приводит к дополнительным накладным расходам на копирование пакетов между пространством ядра и пользовательским пространством, что несколько снижает максимальную производительность по сравнению с реализациями в ядре.</p>
+<p>В соответствии с открытой архитектурой Android и поддержкой загружаемых модулей ядра, WireGuard для Android использует гибридный подход. Официальное приложение работает в пространстве пользователя, но для обработки сетевых пакетов задействует высокопроизводительный модуль ядра WireGuard, если он доступен в системе.</p>
+<p>Большинство современных ядер Android (особенно начиная с версий 5.4 и выше) уже включают в себя модуль WireGuard. Приложение автоматически определяет его наличие и использует для создания виртуального сетевого интерфейса и криптографических операций. Это позволяет достичь максимальной производительности с минимальными накладными расходами, так как пакеты обрабатываются непосредственно в сетевом стеке ядра.</p>
+<p>В случаях, когда модуль ядра отсутствует (например, на старых устройствах), приложение переключается на пользовательскую реализацию на Go (wireguard-go). В этом режиме используется виртуальный TUN-интерфейс, что приводит к дополнительным накладным расходам на копирование пакетов между ядром и пользовательским пространством, аналогично реализации для iOS. Однако на большинстве современных устройств активируется именно режим с модулем ядра, обеспечивающий оптимальную скорость и энергоэффективность.</p>
+<p>Несмотря на различия в реализации WireGuard в операционных системах, единый криптографический протокол, структура конфигурационных файлов и принцип обмена ключами обеспечивают полную кросс-платформенную совместимость и согласованную модель безопасности.</p></div></div><div class="box branchbuttoncontainer horizontal"><div class="singlebutton"><form method="post" action="https://learn.dlink.ru/mod/lesson/continue.php"><div><input type="submit" value="Вернуться" /><input type="hidden" name="id" value="1891" /><input type="hidden" name="pageid" value="6019" /><input type="hidden" name="sesskey" value="ktDgd0aYC7" /><input type="hidden" name="jumpto" value="-40" /></div></form></div>
+<div class="singlebutton"><form method="post" action="https://learn.dlink.ru/mod/lesson/continue.php"><div><input type="submit" value="Продолжить" /><input type="hidden" name="id" value="1891" /><input type="hidden" name="pageid" value="6019" /><input type="hidden" name="sesskey" value="ktDgd0aYC7" /><input type="hidden" name="jumpto" value="-1" /></div></form></div></div><div class="box progress_bar"><div>Вы прошли 30% лекции<div><div class="progress"><div class="progress-bar bar" role="progressbar" style="width: 30%" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100">30%</div></div></div></div></div>        </section>
+
+        <aside id="block-region-side-post" class="span3 desktop-first-column block-region" data-blockregion="side-post" data-droptarget="1"><a class="skip skip-block" id="fsb-1" href="#sb-1">Пропустить Меню лекции</a><div class="menu block block_fake" data-block="_fake"><div class="header"><div class="title"><div class="block_action"></div><h2>Меню лекции</h2></div></div><div class="content"><a href="#maincontent" class="accesshide">Пропустить навигацию</a>
+<div class="menuwrapper">
+<ul>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=5928">9. Технологии удалённого доступа</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=5996">9.1 Архитектуры удалённого доступа</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=5929">9.2 Протокол GRE</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=5930">9.3 Протоколы туннелирования на основе PPP</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=5943">9.4 Протокол L2TP</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=5944">9.5 Протокол IPSec</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=5945">9.5.1 Компоненты IPSec</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=5946">9.5.2 Протокол Encapsulating Security Payload (ESP)</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=5947">9.5.3 Протокол Internet Key Exchange (IKE)</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=5948">9.5.3.1 Протокол IKEv1</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=5949">9.5.3.2 Протокол IKEv2</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=5951">9.5.4 Использование NAT в протоколе IPSec</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=5952">9.5.5 Определение жизнеспособности IPSec-соединения</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6018">9.6	Протокол WireGuard</a></li>
+<li class="selected">9.6.1 Реализация в различных операционных системах</li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6020">9.6.2 Основные понятия и термины</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6021">9.6.3 Криптографическая маршрутизация (Cryptokey Routing)</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6022">9.6.4 Криптографический стек</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6023">9.6.5 Установление соединения и обмен ключами</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6025">9.6.5.1 Стандартное рукопожатие</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6027">9.6.5.2 Рукопожатие с активированной DoS-защитой</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6028">9.6.5.3 Использование предварительно установленного ключа (PSK)</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6031">9.6.6 Передача данных</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6032">9.6.7 Смена ключей (Key Rotation)</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6033">9.6.8 Поддержание активности соединения (Keepalive)</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6034">9.6.9 Механизм NAT Traversal в WireGuard</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=5997">9.7 Протоколы SSL/TLS</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=5998">9.7.1 Архитектура SSL/TLS</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=5999">9.7.2 Основные отличия TLS 1.2 и TLS 1.3</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6000">9.7.3 Протокол Change Cipher Spec</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6001">9.7.4 Протокол Alert</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6002">9.7.5 Сертификаты X.509</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6003">9.7.6 Протокол Handshake в TLS 1.2</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6004">9.7.7 Протокол Handshake в TLS 1.3</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6005">9.7.8 Протокол Record</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6006">9.7.9 Использование SSL/TLS для удалённого доступа (VPN)</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6007">9.8 Технологии удалённого доступа для мобильных устройств</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6017">9.8.1 Особенности реализации VPN на мобильных платформах</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6009">9.8.2 Протоколы VPN для мобильных устройств</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6010">9.8.3 Интеграция с системами управления мобильными устройствами (MDM/EMM)</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6011">9.9 Zero Trust Network Access (ZTNA)</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6012">9.9.1 Отличия ZTNA от классического VPN-подключения</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6013">9.9.2 Логические компоненты архитектуры ZTNA</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6014">9.9.3 Модели развертывания ZTNA</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6015">9.9.4 Проверка устройств и контекстная информация</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1891&amp;pageid=6016">9.9.5 Преимущества ZTNA с точки зрения безопасности</a></li>
+</ul>
+</div>
+</div></div><span class="skip-block-to" id="sb-1"></span></aside>    </div>
+</div>
+
+
+<footer id="page-footer">
+
+<div id="course-footer"></div>
+                <div class="container blockplace1"><div class="row-fluid"><div class="left-col span12"><a href="https://learn.dlink.ru/local/staticpage/view.php?page=Agr">Соглашение об использовании сайта</a>
+         
+         
+         
+         </div></div></div>    <div class="info container2 clearfix">
+        <div class="container">
+            <div class="row-fluid">
+                <div class="span8">
+D-Link © 2011–2026                </div>
+
+                <div class="span4">
+                    <div class="tool_dataprivacy"><a href="https://learn.dlink.ru/admin/tool/dataprivacy/summary.php">Сводка хранения данных</a></div><a href="https://download.moodle.org/mobile?version=2018120301.04&amp;lang=ru&amp;iosappid=633359593&amp;androidappid=com.moodle.moodlemobile">Скачать мобильное приложение</a>                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+<a class="back-to-top" href="#top" ><i class="fa fa-angle-up "></i></a>
+
+
+
+  <script type="text/javascript">
+//<![CDATA[
+var require = {
+    baseUrl : 'https://learn.dlink.ru/lib/requirejs.php/1727702153/',
+    // We only support AMD modules with an explicit define() statement.
+    enforceDefine: true,
+    skipDataMain: true,
+    waitSeconds : 0,
+
+    paths: {
+        jquery: 'https://learn.dlink.ru/lib/javascript.php/1727702153/lib/jquery/jquery-3.2.1.min',
+        jqueryui: 'https://learn.dlink.ru/lib/javascript.php/1727702153/lib/jquery/ui-1.12.1/jquery-ui.min',
+        jqueryprivate: 'https://learn.dlink.ru/lib/javascript.php/1727702153/lib/requirejs/jquery-private'
+    },
+
+    // Custom jquery config map.
+    map: {
+      // '*' means all modules will get 'jqueryprivate'
+      // for their 'jquery' dependency.
+      '*': { jquery: 'jqueryprivate' },
+      // Stub module for 'process'. This is a workaround for a bug in MathJax (see MDL-60458).
+      '*': { process: 'core/first' },
+
+      // 'jquery-private' wants the real jQuery module
+      // though. If this line was not here, there would
+      // be an unresolvable cyclic dependency.
+      jqueryprivate: { jquery: 'jquery' }
+    }
+};
+
+//]]>
+</script>
+<script type="text/javascript" src="https://learn.dlink.ru/lib/javascript.php/1727702153/lib/requirejs/require.min.js"></script>
+<script type="text/javascript">
+//<![CDATA[
+require(['core/first'], function() {
+;
+require(["media_videojs/loader"], function(loader) {
+    loader.setUp(function(videojs) {
+        videojs.options.flash.swf = "https://learn.dlink.ru/media/player/videojs/videojs/video-js.swf";
+videojs.addLanguage("ru",{
+ "Play": "Воспроизвести",
+ "Pause": "Приостановить",
+ "Current Time": "Текущее время",
+ "Duration Time": "Продолжительность",
+ "Remaining Time": "Оставшееся время",
+ "Stream Type": "Тип потока",
+ "LIVE": "ОНЛАЙН",
+ "Loaded": "Загрузка",
+ "Progress": "Прогресс",
+ "Fullscreen": "Полноэкранный режим",
+ "Non-Fullscreen": "Неполноэкранный режим",
+ "Mute": "Без звука",
+ "Unmute": "Со звуком",
+ "Playback Rate": "Скорость воспроизведения",
+ "Subtitles": "Субтитры",
+ "subtitles off": "Субтитры выкл.",
+ "Captions": "Подписи",
+ "captions off": "Подписи выкл.",
+ "Chapters": "Главы",
+ "Close Modal Dialog": "Закрыть модальное окно",
+ "Descriptions": "Описания",
+ "descriptions off": "описания выкл.",
+ "Audio Track": "Звуковая дорожка",
+ "You aborted the media playback": "Вы прервали воспроизведение видео",
+ "A network error caused the media download to fail part-way.": "Ошибка сети вызвала сбой во время загрузки видео.",
+ "The media could not be loaded, either because the server or network failed or because the format is not supported.": "Невозможно загрузить видео из-за сетевого или серверного сбоя либо формат не поддерживается.",
+ "The media playback was aborted due to a corruption problem or because the media used features your browser did not support.": "Воспроизведение видео было приостановлено из-за повреждения либо в связи с тем, что видео использует функции, неподдерживаемые вашим браузером.",
+ "No compatible source was found for this media.": "Совместимые источники для этого видео отсутствуют.",
+ "The media is encrypted and we do not have the keys to decrypt it.": "Видео в зашифрованном виде, и у нас нет ключей для расшифровки.",
+ "Play Video": "Воспроизвести видео",
+ "Close": "Закрыть",
+ "Modal Window": "Модальное окно",
+ "This is a modal window": "Это модальное окно.",
+ "This modal can be closed by pressing the Escape key or activating the close button.": "Модальное окно можно закрыть нажав Esc или кнопку закрытия окна.",
+ ", opens captions settings dialog": ", откроется диалог настройки подписей",
+ ", opens subtitles settings dialog": ", откроется диалог настройки субтитров",
+ ", opens descriptions settings dialog": ", откроется диалог настройки описаний",
+ ", selected": ", выбрано"
+});
+
+    });
+});;
+require(["theme_adaptable/bsoptions"], function(amd) { amd.init(false); });;
+require(["block_settings/settingsblock"], function(amd) { amd.init("3787", null); });;
+
+require(['core/yui'], function(Y) {
+    M.util.init_skiplink(Y);
+});
+;
+
+require(['jquery', 'message_popup/notification_popover_controller'], function($, controller) {
+    var container = $('#nav-notification-popover-container');
+    var controller = new controller(container);
+    controller.registerEventListeners();
+    controller.registerListNavigationEventListeners();
+});
+;
+require(["core/log"], function(amd) { amd.setConfig({"level":"warn"}); });;
+require(["core/page_global"], function(amd) { amd.init(); });
+});
+//]]>
+</script>
+<script type="text/javascript" src="https://learn.dlink.ru/theme/javascript.php/adaptable/1783943186/footer"></script>
+<script type="text/javascript">
+//<![CDATA[
+M.str = {"moodle":{"lastmodified":"\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0435\u0435 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0435","name":"\u041d\u0430\u0437\u0432\u0430\u043d\u0438\u0435","error":"\u041e\u0448\u0438\u0431\u043a\u0430","info":"\u0418\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u044f","yes":"\u0414\u0430","no":"\u041d\u0435\u0442","ok":"OK","cancel":"\u041e\u0442\u043c\u0435\u043d\u0430","confirm":"\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044c","areyousure":"\u0412\u044b \u0443\u0432\u0435\u0440\u0435\u043d\u044b?","closebuttontitle":"\u0417\u0430\u043a\u0440\u044b\u0442\u044c","unknownerror":"\u041d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u0430\u044f \u043e\u0448\u0438\u0431\u043a\u0430"},"repository":{"type":"\u0422\u0438\u043f","size":"\u0420\u0430\u0437\u043c\u0435\u0440","invalidjson":"\u041d\u0435\u0432\u0435\u0440\u043d\u0430\u044f \u0441\u0442\u0440\u043e\u043a\u0430 JSON","nofilesattached":"\u041d\u0435 \u043f\u0440\u0438\u043a\u0440\u0435\u043f\u043b\u0435\u043d \u043d\u0438 \u043e\u0434\u0438\u043d \u0444\u0430\u0439\u043b","filepicker":"\u0412\u044b\u0431\u043e\u0440 \u0444\u0430\u0439\u043b\u0430","logout":"\u0412\u044b\u0445\u043e\u0434","nofilesavailable":"\u041d\u0435\u0442 \u043d\u0438 \u043e\u0434\u043d\u043e\u0433\u043e \u0444\u0430\u0439\u043b\u0430","norepositoriesavailable":"\u041a \u0441\u043e\u0436\u0430\u043b\u0435\u043d\u0438\u044e, \u043d\u0438 \u043e\u0434\u043d\u043e \u0438\u0437 \u0412\u0430\u0448\u0438\u0445 \u0442\u0435\u043a\u0443\u0449\u0438\u0445 \u0445\u0440\u0430\u043d\u0438\u043b\u0438\u0449 \u0444\u0430\u0439\u043b\u043e\u0432 \u043d\u0435 \u043c\u043e\u0436\u0435\u0442 \u0432\u0435\u0440\u043d\u0443\u0442\u044c \u0444\u0430\u0439\u043b\u044b \u0432 \u0437\u0430\u043f\u0440\u0430\u0448\u0438\u0432\u0430\u0435\u043c\u043e\u043c \u0444\u043e\u0440\u043c\u0430\u0442\u0435.","fileexistsdialogheader":"\u0424\u0430\u0439\u043b \u0441\u043e\u0437\u0434\u0430\u043d","fileexistsdialog_editor":"\u0424\u0430\u0439\u043b \u0441 \u044d\u0442\u0438\u043c \u0438\u043c\u0435\u043d\u0435\u043c \u0443\u0436\u0435 \u0431\u044b\u043b \u043f\u0440\u0438\u043a\u0440\u0435\u043f\u043b\u0435\u043d \u043a \u0440\u0435\u0434\u0430\u043a\u0442\u0438\u0440\u0443\u0435\u043c\u043e\u043c\u0443 \u0442\u0435\u043a\u0441\u0442\u0443","fileexistsdialog_filemanager":"\u0424\u0430\u0439\u043b \u0441 \u044d\u0442\u0438\u043c \u0438\u043c\u0435\u043d\u0435\u043c \u0443\u0436\u0435 \u0431\u044b\u043b \u043f\u0440\u0438\u043a\u0440\u0435\u043f\u043b\u0435\u043d","renameto":"\u041f\u0435\u0440\u0435\u0438\u043c\u0435\u043d\u043e\u0432\u0430\u0442\u044c \u0432 \u00ab{$a}\u00bb","referencesexist":"\u0415\u0441\u0442\u044c \u043f\u0441\u0435\u0432\u0434\u043e\u043d\u0438\u043c\u044b\/\u044f\u0440\u043b\u044b\u043a\u0438 \u0444\u0430\u0439\u043b\u043e\u0432 ({$a}), \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u044e\u0442 \u044d\u0442\u043e\u0442 \u0444\u0430\u0439\u043b \u0432 \u043a\u0430\u0447\u0435\u0441\u0442\u0432\u0435 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0430","select":"\u0412\u044b\u0431\u0440\u0430\u0442\u044c"},"admin":{"confirmdeletecomments":"\u0412\u044b \u0443\u0432\u0435\u0440\u0435\u043d\u044b \u0432 \u0442\u043e\u043c, \u0447\u0442\u043e \u0441\u043e\u0431\u0438\u0440\u0430\u0435\u0442\u0435\u0441\u044c \u0443\u0434\u0430\u043b\u0438\u0442\u044c \u043a\u043e\u043c\u043c\u0435\u043d\u0442\u0430\u0440\u0438\u0438?","confirmation":"\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u0438\u0435"}};
+//]]>
+</script>
+<script type="text/javascript">
+//<![CDATA[
+(function() {Y.use("moodle-filter_glossary-autolinker",function() {M.filter_glossary.init_filter_autolinking({"courseid":0});
+});
+Y.use("moodle-filter_mathjaxloader-loader",function() {M.filter_mathjaxloader.configure({"mathjaxconfig":"\nMathJax.Hub.Config({\n    config: [\"Accessible.js\", \"Safe.js\"],\n    errorSettings: { message: [\"!\"] },\n    skipStartupTypeset: true,\n    messageStyle: \"none\"\n});\n","lang":"ru"});
+});
+M.util.help_popups.setup(Y);
+ M.util.js_pending('random6afd87d0984ed3'); Y.on('domready', function() { M.util.js_complete("init");  M.util.js_complete('random6afd87d0984ed3'); });
+})();
+//]]>
+</script>
+
+</div>
+
+
+</body>
+</html>

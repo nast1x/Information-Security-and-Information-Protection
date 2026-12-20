@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Конспект — {title}</title>
+<style>
+  body { font-family: 'Open Sans', Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; line-height: 1.6; color: #222; background: #fff; }
+  h1 { color: #009688; text-align: center; margin-bottom: 30px; }
+  h2 { color: #009688; border-bottom: 2px solid #009688; padding-bottom: 6px; margin-top: 40px; }
+  h3 { color: #00695c; margin-top: 30px; }
+  h4 { color: #004d40; margin-top: 25px; }
+  table { border-collapse: collapse; margin: 15px 0; width: 100%; }
+  td, th { border: 1px solid #bbb; padding: 8px 12px; vertical-align: top; }
+  th { background-color: #f0f0f0; }
+  img { max-width: 100%; height: auto; display: block; margin: 10px auto; }
+  .toc { background: #f8f9fa; padding: 20px 30px; border-radius: 8px; border: 1px solid #e9ecef; margin-bottom: 40px; }
+  .toc ul { list-style-type: none; padding-left: 0; }
+  .toc li { margin-bottom: 8px; }
+  .toc a { color: #00796b; text-decoration: none; font-weight: 500; }
+  .toc a:hover { text-decoration: underline; color: #004d40; }
+  .page { margin-bottom: 60px; padding-top: 20px; border-bottom: 1px dashed #ccc; }
+  .page-title { font-size: 1.8em; color: #00695c; margin: 0 0 20px 0; font-weight: bold; }
+  .no-overflow { overflow: visible !important; }
+</style>
+</head>
+<body>
+<h1>Конспект лекций<br><small>Объединенный документ</small></h1>
+<div class="toc">
+<h2 style="margin-top:0; border:none;">Содержание</h2>
+<ul>
+<li><a href="#page1">1.1 История TCP/IP</a></li>
+<li><a href="#page2">1.2 Стек протоколов TCP/IP</a></li>
+</ul>
+</div>
+<div class="page" id="page1">
+<div class="page-title">1.1 История TCP/IP</div>
+<p>Термин TCP/IP относится к целому семейству протоколов и образован из названий двух из них: Transmission Control Protocol (TCP) и Internet Protocol (IP). Протоколы семейства TCP/IP начали разрабатываться как часть экспериментальной сети ARPAnet, созданной Агентством перспективных исследований Министерства обороны США (United States Defense Advanced Research Projects Agency, DARPA или ARPA). Первоначально сеть ARPAnet использовала адаптированные к её требованиям существующие на тот момент протоколы. Однако все они имели какие-либо недостатки или ограничения. Разработчики новой сети поняли, что использование имеющихся протоколов приведет к существенным проблемам по мере ее расширения.</p>
+<p>В 1973 году началась разработка полноценной системы протоколов межсетевого обмена для сети ARPAnet. Самая ранняя её версия, написанная в 1973 году, содержала описание только одного протокола: TCP. Эта аббревиатура означала «Transmission Control Program».  Далее эта версия была доработана, и в декабре 1974 года формально документирована в RFC 675 «Specification of Internet Transmission Control Program».</p>
+<p>Тестирование и исследование TCP продолжалось несколько лет. В марте 1977 года была документирована вторая версия TCP.  В августе 1977 года произошел переломный момент в разработке TCP/IP. Джон Постел (Jon Postel), являющийся одним из разработчиков TCP/IP и Интернет, опубликовал в Internet Engineering Note number 2 ряд комментариев о состоянии TCP. В частности он отметил, что новый протокол пытается выполнять слишком много функций и должен использовать принцип разбиения на уровни. Это замечание Постела привело к созданию архитектуры TCP/IP и разбиению первоначального TCP (Transmission Control Program) на два уровня: Transmission Control Protocol (TCP) на транспортном уровне и Internet Protocol (IP) на сетевом уровне. Процесс разбиения был описан в 1978 году в третьей версии TCP. Первая версия стандартов TCP и IP, используемая в современных сетях, была документирована в 1980 году как TCP version 4 и IP version 4. По этой причине у протокола IP первая версия 4, а не 1. TCP/IP быстро стал набором протоколов для ARPAnet, а позже, в 1983 году — для сети Интернет.</p>
+<p>Успех стека протоколов TCP/IP определяется как историческими факторами (протоколы для Интернет), так и техническими характеристиками, включающими интегрированную адресную систему, возможность маршрутизации, независимость от  нижележащих технологий LAN, WLAN и WAN, масштабируемость, использование открытых стандартов и универсальность.</p>
+</div>
+<div class="page" id="page2">
+<div class="page-title">1.2 Стек протоколов TCP/IP</div>
+<p>Стек протоколов TCP/IP был создан раньше модели OSI, поэтому его разработчики не использовали модель OSI для описания архитектуры стека. Они разработали собственную модель, которая имела несколько названий, включая <b>модель TCP/IP</b> (Transmission Control Protocol/Internet Protocol), <b>модель DARPA</b> (Defense Advanced Research Projects Agency (DARPA или ARPA)) или <b>модель DOD</b> (United States Department of Defense).</p>
+<p>Так как модель OSI имеет широкое распространение, архитектура TCP/IP часто описывается с использованием названий уровней модели TCP/IP и соответствующих уровней модели OSI.</p>
+<p>Модель TCP/IP, так же как и модель OSI, имеет многоуровневую структуру, но для того, чтобы данные от приложения компьютера А были переданы приложению на компьютере B, они должны последовательно пройти 4 уровня: уровень приложений, транспортный уровень, уровень Интернет и уровень доступа к среде.</p>
+<p>Как показано на рисунке 1.1, трем верхним уровням модели OSI соответствует <b>уровень приложений</b> (Application layer) в модели TCP/IP, который включается в себя функции представления, кодирования и контроля над установлением соединения. Существует множество протоколов уровня приложений, из которых самыми распространенными являются FTP, TFTP, HTTP/HTTPs, DHCP, DNS, Telnet, SMTP, POP3, IMAP и др.</p>
+<p><b>Транспортный уровень</b> (Transport layer) модели TCP/IP выполняет те же функции, что и одноименный уровень в модели OSI. На этом уровне определены два протокола — TCP и UDP. Протокол TCP (Transmission Control Protocol) обеспечивает надежную доставку сегментов по сети за счет установления логического соединения между отправителем и получателем данных. Протокол UDP (User Datagram Protocol), в отличие от TCP, не устанавливает соединение между отправителем и получателем сообщения и не гарантирует надежную доставку данных. </p>
+<p><b>Уровень Интернет</b> (Internet layer) аналогичен по функциям сетевому уровню модели OSI и  обеспечивает организацию связи между сетями и подсетями, образующими составную сеть. Основным протоколом уровня Интернет является IP, который выполняет две основные функции — адресацию узлов и выбор наилучшего маршрута до сети назначения (маршрутизацию). Также на этом уровня работают протоколы ICMP, IGMP, протоколы маршрутизации RIP, OSPF, BGP.</p>
+<p><b>Уровень доступа к среде</b> (Network access layer) объединяет функции канального и физического уровня модели OSI, обеспечивая физическую передачу данных в сети. Существует множество различных протоколов уровня доступа к сети, из которых самыми распространенными являются Ethernet, IEEE 802.11 (Wi-Fi), PPP, ATM и др.</p>
+<p style="text-align: center;"><img alt="" class="img-responsive atto_image_button_text-bottom" height="313" role="presentation" src="https://learn.dlink.ru/pluginfile.php/34965/mod_lesson/page_contents/4595/Image_1_1.png?time=1705314710029" width="600"/><br/></p><p style="text-align: center;"><b>Рис. 1.1</b> Соответствие между уровнями модели OSI и модели TCP/IP</p><br/>
+<p style="text-align: center;"><img alt="" class="img-responsive atto_image_button_text-bottom" height="766" role="presentation" src="https://learn.dlink.ru/pluginfile.php/34965/mod_lesson/page_contents/4595/Image_1_2.png?time=1705314628403" width="850"/><br/></p>
+<p style="text-align: center;"><b>Рис. 1.2</b> Протоколы стека TCP/IP</p><br/>
+</div>
+</body>
+</html>

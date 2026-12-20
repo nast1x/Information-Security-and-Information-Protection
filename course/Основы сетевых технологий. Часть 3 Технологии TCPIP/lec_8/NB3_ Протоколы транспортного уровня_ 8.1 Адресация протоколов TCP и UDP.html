@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html  dir="ltr" lang="ru" xml:lang="ru">
+<head>
+    <title>NB3: Протоколы транспортного уровня: 8.1 Адресация протоколов TCP и UDP</title>
+    <link rel="icon" href="//learn.dlink.ru/pluginfile.php/1/theme_adaptable/favicon/1783943186/d_white_bckg_%23009688.png" />
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="keywords" content="moodle, NB3: Протоколы транспортного уровня: 8.1 Адресация протоколов TCP и UDP" />
+<link rel="stylesheet" type="text/css" href="https://learn.dlink.ru/theme/yui_combo.php?rollup/3.17.2/yui-moodlesimple-min.css" /><script id="firstthemesheet" type="text/css">/** Required in order to fix style inclusion problems in IE with YUI **/</script><link rel="stylesheet" type="text/css" href="https://learn.dlink.ru/theme/styles.php/adaptable/1783943186_1/all" />
+<script type="text/javascript">
+//<![CDATA[
+var M = {}; M.yui = {};
+M.pageloadstarttime = new Date();
+M.cfg = {"wwwroot":"https:\/\/learn.dlink.ru","sesskey":"3Qm1TFnEp0","themerev":"1783943186","slasharguments":1,"theme":"adaptable","iconsystemmodule":"core\/icon_system_standard","jsrev":"1727702153","admin":"admin","svgicons":true,"usertimezone":"UTC+3","contextid":34990};var yui1ConfigFn = function(me) {if(/-skin|reset|fonts|grids|base/.test(me.name)){me.type='css';me.path=me.path.replace(/\.js/,'.css');me.path=me.path.replace(/\/yui2-skin/,'/assets/skins/sam/yui2-skin')}};
+var yui2ConfigFn = function(me) {var parts=me.name.replace(/^moodle-/,'').split('-'),component=parts.shift(),module=parts[0],min='-min';if(/-(skin|core)$/.test(me.name)){parts.pop();me.type='css';min=''}
+if(module){var filename=parts.join('-');me.path=component+'/'+module+'/'+filename+min+'.'+me.type}else{me.path=component+'/'+component+'.'+me.type}};
+YUI_config = {"debug":false,"base":"https:\/\/learn.dlink.ru\/lib\/yuilib\/3.17.2\/","comboBase":"https:\/\/learn.dlink.ru\/theme\/yui_combo.php?","combine":false,"filter":null,"insertBefore":"firstthemesheet","groups":{"yui2":{"base":"https:\/\/learn.dlink.ru\/lib\/yuilib\/2in3\/2.9.0\/build\/","comboBase":"https:\/\/learn.dlink.ru\/theme\/yui_combo.php?","combine":false,"ext":false,"root":"2in3\/2.9.0\/build\/","patterns":{"yui2-":{"group":"yui2","configFn":yui1ConfigFn}}},"moodle":{"name":"moodle","base":"https:\/\/learn.dlink.ru\/theme\/yui_combo.php?m\/1727702153\/","combine":false,"comboBase":"https:\/\/learn.dlink.ru\/theme\/yui_combo.php?","ext":false,"root":"m\/1727702153\/","patterns":{"moodle-":{"group":"moodle","configFn":yui2ConfigFn}},"filter":null,"modules":{"moodle-core-chooserdialogue":{"requires":["base","panel","moodle-core-notification"]},"moodle-core-notification":{"requires":["moodle-core-notification-dialogue","moodle-core-notification-alert","moodle-core-notification-confirm","moodle-core-notification-exception","moodle-core-notification-ajaxexception"]},"moodle-core-notification-dialogue":{"requires":["base","node","panel","escape","event-key","dd-plugin","moodle-core-widget-focusafterclose","moodle-core-lockscroll"]},"moodle-core-notification-alert":{"requires":["moodle-core-notification-dialogue"]},"moodle-core-notification-confirm":{"requires":["moodle-core-notification-dialogue"]},"moodle-core-notification-exception":{"requires":["moodle-core-notification-dialogue"]},"moodle-core-notification-ajaxexception":{"requires":["moodle-core-notification-dialogue"]},"moodle-core-dragdrop":{"requires":["base","node","io","dom","dd","event-key","event-focus","moodle-core-notification"]},"moodle-core-formchangechecker":{"requires":["base","event-focus","moodle-core-event"]},"moodle-core-dock":{"requires":["base","node","event-custom","event-mouseenter","event-resize","escape","moodle-core-dock-loader","moodle-core-event"]},"moodle-core-dock-loader":{"requires":["escape"]},"moodle-core-languninstallconfirm":{"requires":["base","node","moodle-core-notification-confirm","moodle-core-notification-alert"]},"moodle-core-actionmenu":{"requires":["base","event","node-event-simulate"]},"moodle-core-maintenancemodetimer":{"requires":["base","node"]},"moodle-core-lockscroll":{"requires":["plugin","base-build"]},"moodle-core-popuphelp":{"requires":["moodle-core-tooltip"]},"moodle-core-event":{"requires":["event-custom"]},"moodle-core-blocks":{"requires":["base","node","io","dom","dd","dd-scroll","moodle-core-dragdrop","moodle-core-notification"]},"moodle-core-tooltip":{"requires":["base","node","io-base","moodle-core-notification-dialogue","json-parse","widget-position","widget-position-align","event-outside","cache-base"]},"moodle-core-checknet":{"requires":["base-base","moodle-core-notification-alert","io-base"]},"moodle-core-handlebars":{"condition":{"trigger":"handlebars","when":"after"}},"moodle-core_availability-form":{"requires":["base","node","event","event-delegate","panel","moodle-core-notification-dialogue","json"]},"moodle-backup-backupselectall":{"requires":["node","event","node-event-simulate","anim"]},"moodle-backup-confirmcancel":{"requires":["node","node-event-simulate","moodle-core-notification-confirm"]},"moodle-course-management":{"requires":["base","node","io-base","moodle-core-notification-exception","json-parse","dd-constrain","dd-proxy","dd-drop","dd-delegate","node-event-delegate"]},"moodle-course-dragdrop":{"requires":["base","node","io","dom","dd","dd-scroll","moodle-core-dragdrop","moodle-core-notification","moodle-course-coursebase","moodle-course-util"]},"moodle-course-formatchooser":{"requires":["base","node","node-event-simulate"]},"moodle-course-modchooser":{"requires":["moodle-core-chooserdialogue","moodle-course-coursebase"]},"moodle-course-categoryexpander":{"requires":["node","event-key"]},"moodle-course-util":{"requires":["node"],"use":["moodle-course-util-base"],"submodules":{"moodle-course-util-base":{},"moodle-course-util-section":{"requires":["node","moodle-course-util-base"]},"moodle-course-util-cm":{"requires":["node","moodle-course-util-base"]}}},"moodle-form-passwordunmask":{"requires":[]},"moodle-form-shortforms":{"requires":["node","base","selector-css3","moodle-core-event"]},"moodle-form-showadvanced":{"requires":["node","base","selector-css3"]},"moodle-form-dateselector":{"requires":["base","node","overlay","calendar"]},"moodle-question-searchform":{"requires":["base","node"]},"moodle-question-qbankmanager":{"requires":["node","selector-css3"]},"moodle-question-chooser":{"requires":["moodle-core-chooserdialogue"]},"moodle-question-preview":{"requires":["base","dom","event-delegate","event-key","core_question_engine"]},"moodle-availability_completion-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-availability_date-form":{"requires":["base","node","event","io","moodle-core_availability-form"]},"moodle-availability_grade-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-availability_group-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-availability_grouping-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-availability_profile-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-mod_assign-history":{"requires":["node","transition"]},"moodle-mod_bigbluebuttonbn-broker":{"requires":["base","node","datasource-get","datasource-jsonschema","datasource-polling","moodle-core-notification"]},"moodle-mod_bigbluebuttonbn-recordings":{"requires":["base","node","datasource-get","datasource-jsonschema","datasource-polling","moodle-core-notification"]},"moodle-mod_bigbluebuttonbn-imports":{"requires":["base","node"]},"moodle-mod_bigbluebuttonbn-rooms":{"requires":["base","node","datasource-get","datasource-jsonschema","datasource-polling","moodle-core-notification"]},"moodle-mod_bigbluebuttonbn-modform":{"requires":["base","node"]},"moodle-mod_forum-subscriptiontoggle":{"requires":["base-base","io-base"]},"moodle-mod_quiz-quizbase":{"requires":["base","node"]},"moodle-mod_quiz-toolboxes":{"requires":["base","node","event","event-key","io","moodle-mod_quiz-quizbase","moodle-mod_quiz-util-slot","moodle-core-notification-ajaxexception"]},"moodle-mod_quiz-dragdrop":{"requires":["base","node","io","dom","dd","dd-scroll","moodle-core-dragdrop","moodle-core-notification","moodle-mod_quiz-quizbase","moodle-mod_quiz-util-base","moodle-mod_quiz-util-page","moodle-mod_quiz-util-slot","moodle-course-util"]},"moodle-mod_quiz-repaginate":{"requires":["base","event","node","io","moodle-core-notification-dialogue"]},"moodle-mod_quiz-questionchooser":{"requires":["moodle-core-chooserdialogue","moodle-mod_quiz-util","querystring-parse"]},"moodle-mod_quiz-util":{"requires":["node","moodle-core-actionmenu"],"use":["moodle-mod_quiz-util-base"],"submodules":{"moodle-mod_quiz-util-base":{},"moodle-mod_quiz-util-slot":{"requires":["node","moodle-mod_quiz-util-base"]},"moodle-mod_quiz-util-page":{"requires":["node","moodle-mod_quiz-util-base"]}}},"moodle-mod_quiz-autosave":{"requires":["base","node","event","event-valuechange","node-event-delegate","io-form"]},"moodle-mod_quiz-modform":{"requires":["base","node","event"]},"moodle-message_airnotifier-toolboxes":{"requires":["base","node","io"]},"moodle-filter_glossary-autolinker":{"requires":["base","node","io-base","json-parse","event-delegate","overlay","moodle-core-event","moodle-core-notification-alert","moodle-core-notification-exception","moodle-core-notification-ajaxexception"]},"moodle-filter_mathjaxloader-loader":{"requires":["moodle-core-event"]},"moodle-editor_atto-editor":{"requires":["node","transition","io","overlay","escape","event","event-simulate","event-custom","node-event-html5","node-event-simulate","yui-throttle","moodle-core-notification-dialogue","moodle-core-notification-confirm","moodle-editor_atto-rangy","handlebars","timers","querystring-stringify"]},"moodle-editor_atto-plugin":{"requires":["node","base","escape","event","event-outside","handlebars","event-custom","timers","moodle-editor_atto-menu"]},"moodle-editor_atto-menu":{"requires":["moodle-core-notification-dialogue","node","event","event-custom"]},"moodle-editor_atto-rangy":{"requires":[]},"moodle-report_eventlist-eventfilter":{"requires":["base","event","node","node-event-delegate","datatable","autocomplete","autocomplete-filters"]},"moodle-report_loglive-fetchlogs":{"requires":["base","event","node","io","node-event-delegate"]},"moodle-gradereport_grader-gradereporttable":{"requires":["base","node","event","handlebars","overlay","event-hover"]},"moodle-gradereport_history-userselector":{"requires":["escape","event-delegate","event-key","handlebars","io-base","json-parse","moodle-core-notification-dialogue"]},"moodle-tool_capability-search":{"requires":["base","node"]},"moodle-tool_lp-dragdrop-reorder":{"requires":["moodle-core-dragdrop"]},"moodle-tool_monitor-dropdown":{"requires":["base","event","node"]},"moodle-assignfeedback_editpdf-editor":{"requires":["base","event","node","io","graphics","json","event-move","event-resize","transition","querystring-stringify-simple","moodle-core-notification-dialog","moodle-core-notification-alert","moodle-core-notification-exception","moodle-core-notification-ajaxexception"]},"moodle-atto_accessibilitychecker-button":{"requires":["color-base","moodle-editor_atto-plugin"]},"moodle-atto_accessibilityhelper-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_align-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_bold-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_charmap-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_clear-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_collapse-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_emoticon-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_equation-button":{"requires":["moodle-editor_atto-plugin","moodle-core-event","io","event-valuechange","tabview","array-extras"]},"moodle-atto_html-codemirror":{"requires":["moodle-atto_html-codemirror-skin"]},"moodle-atto_html-button":{"requires":["promise","moodle-editor_atto-plugin","moodle-atto_html-beautify","moodle-atto_html-codemirror","event-valuechange"]},"moodle-atto_html-beautify":{},"moodle-atto_image-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_indent-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_italic-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_link-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_managefiles-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_managefiles-usedfiles":{"requires":["node","escape"]},"moodle-atto_media-button":{"requires":["moodle-editor_atto-plugin","moodle-form-shortforms"]},"moodle-atto_noautolink-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_orderedlist-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_recordrtc-button":{"requires":["moodle-editor_atto-plugin","moodle-atto_recordrtc-recording"]},"moodle-atto_recordrtc-recording":{"requires":["moodle-atto_recordrtc-button"]},"moodle-atto_rtl-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_strike-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_subscript-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_superscript-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_table-button":{"requires":["moodle-editor_atto-plugin","moodle-editor_atto-menu","event","event-valuechange"]},"moodle-atto_title-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_underline-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_undo-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_unorderedlist-button":{"requires":["moodle-editor_atto-plugin"]}}},"gallery":{"name":"gallery","base":"https:\/\/learn.dlink.ru\/lib\/yuilib\/gallery\/","combine":false,"comboBase":"https:\/\/learn.dlink.ru\/theme\/yui_combo.php?","ext":false,"root":"gallery\/1727702153\/","patterns":{"gallery-":{"group":"gallery"}}}},"modules":{"core_filepicker":{"name":"core_filepicker","fullpath":"https:\/\/learn.dlink.ru\/lib\/javascript.php\/1727702153\/repository\/filepicker.js","requires":["base","node","node-event-simulate","json","async-queue","io-base","io-upload-iframe","io-form","yui2-treeview","panel","cookie","datatable","datatable-sort","resize-plugin","dd-plugin","escape","moodle-core_filepicker","moodle-core-notification-dialogue"]},"core_comment":{"name":"core_comment","fullpath":"https:\/\/learn.dlink.ru\/lib\/javascript.php\/1727702153\/comment\/comment.js","requires":["base","io-base","node","json","yui2-animation","overlay","escape"]},"mathjax":{"name":"mathjax","fullpath":"https:\/\/cdnjs.cloudflare.com\/ajax\/libs\/mathjax\/2.7.2\/MathJax.js?delayStartupUntil=configured"}}};
+M.yui.loader = {modules: {}};
+
+//]]>
+</script>
+    <!-- CSS print media -->
+    <link rel="stylesheet" type="text/css" href="https://learn.dlink.ru/theme/adaptable/style/print.css" media="print">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Twitter Card data -->
+    <meta name="twitter:card" value="summary">
+    <meta name="twitter:site" value="Портал дистанционного обучения D-Link" />
+    <meta name="twitter:title" value="NB3: Протоколы транспортного уровня: 8.1 Адресация протоколов TCP и UDP" />
+
+    <!-- Open Graph data -->
+    <meta property="og:title" content="NB3: Протоколы транспортного уровня: 8.1 Адресация протоколов TCP и UDP" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://learn.dlink.ru" />
+    <meta name="og:site_name" value="Портал дистанционного обучения D-Link" />
+
+    <!-- Chrome, Firefox OS and Opera on Android -->
+    <meta name="theme-color" content="#009688" />
+
+    <!-- Windows Phone -->
+    <meta name="msapplication-navbutton-color" content="#009688" />
+
+    <!-- iOS Safari -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="#009688" />
+
+    <!-- Load FA icons -->
+    <link rel="stylesheet" href="https://learn.dlink.ru/theme/adaptable/style/font-awesome.min.css">
+
+        <!-- Load Google Fonts -->
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,400i&subset=latin,'
+    rel='stylesheet'
+    type='text/css'>
+    
+            <link href='https://fonts.googleapis.com/css?family=Roboto+Slab:400,400i&subset=latin,'
+        rel='stylesheet'
+        type='text/css'>
+    
+            <link href='https://fonts.googleapis.com/css?family=Audiowide:400,400i&subset=latin,'
+        rel='stylesheet'
+        type='text/css'>
+    </head>
+
+<body  id="page-mod-lesson-view" class="format-topics  path-mod path-mod-lesson chrome dir-ltr lang-ru yui-skin-sam yui3-skin-sam learn-dlink-ru pagelayout-incourse course-122 context-34990 cmid-1373 category-46 two-column nozoom has-region-side-post used-region-side-post has-region-course-section-a empty-region-course-section-a side-post-only">
+
+<div class="skiplinks">
+    <a href="#maincontent" class="skip">Перейти к основному содержанию</a>
+</div><script type="text/javascript" src="https://learn.dlink.ru/theme/yui_combo.php?rollup/3.17.2/yui-moodlesimple-min.js"></script><script type="text/javascript" src="https://learn.dlink.ru/theme/jquery.php/core/jquery-3.2.1.min.js"></script>
+<script type="text/javascript" src="https://learn.dlink.ru/theme/jquery.php/theme_adaptable/pace-min.js"></script>
+<script type="text/javascript" src="https://learn.dlink.ru/theme/jquery.php/theme_adaptable/jquery-flexslider-min.js"></script>
+<script type="text/javascript" src="https://learn.dlink.ru/theme/jquery.php/theme_adaptable/tickerme.js"></script>
+<script type="text/javascript" src="https://learn.dlink.ru/theme/jquery.php/theme_adaptable/jquery-easing-min.js"></script>
+<script type="text/javascript" src="https://learn.dlink.ru/theme/jquery.php/theme_adaptable/adaptable.js"></script>
+<script type="text/javascript" src="https://learn.dlink.ru/lib/javascript.php/1727702153/lib/javascript-static.js"></script>
+<script type="text/javascript">
+//<![CDATA[
+document.body.className += ' jsenabled';
+//]]>
+</script>
+
+
+<div id="page" class="container-fluid nofull showblockicons">
+
+    <header id="page-header-wrapper"  >
+    <div id="above-header">
+        <div class="clearfix container userhead">
+            <div class="pull-left">
+                <ul class="usermenu2 nav navbar-nav navbar-right"></ul>            </div>
+
+            <div class="headermenu row">
+        <div class="dropdown secondone">
+            <a class="dropdown-toggle usermendrop" data-toggle="dropdown">
+
+<img src="https://learn.dlink.ru/theme/image.php/adaptable/core/1783943186/u/f1" alt="Изображение пользователя Анастасия  Рассказова" title="Изображение пользователя Анастасия  Рассказова" class="userpicture defaultuserpic" width="80" height="80" />Анастасия  Рассказова                <span class="fa fa-angle-down"></span>
+            </a>
+
+    <ul class="dropdown-menu usermen" role="menu">
+
+<li><a href="https://learn.dlink.ru/user/profile.php" title="Просмотр профиля"><i class="fa fa-user"></i>Просмотр профиля</a></li><li><a href="https://learn.dlink.ru/grade/report/overview/index.php" title="Оценки"><i class="fa fa-list-alt"></i>Оценки</a></li><li><a href="https://learn.dlink.ru/login/logout.php?sesskey=3Qm1TFnEp0" title="Выход"><i class="fa fa-sign-out"></i>Выход</a></li>
+    </ul>
+</div>
+</div>
+
+<div style="float: right; position: relative; display: inline; margin-left: 15px; height:20px;">
+</div>
+
+<div class="popover-region collapsed popover-region-notifications"
+    id="nav-notification-popover-container" data-userid="67836"
+    data-region="popover-region">
+    <div class="popover-region-toggle nav-link"
+        data-region="popover-region-toggle"
+        aria-role="button"
+        aria-controls="popover-region-container-6b0de31e152586b0de31e1203a2"
+        aria-haspopup="true"
+        aria-label="Показать окно без новых уведомлений"
+        tabindex="0">
+                <img class="icon " alt="Уведомления" title="Уведомления" src="https://learn.dlink.ru/theme/image.php/adaptable/core/1783943186/i/notifications" />
+        <div class="count-container hidden" data-region="count-container">0</div>
+
+    </div>
+    <div 
+        id="popover-region-container-6b0de31e152586b0de31e1203a2"
+        class="popover-region-container"
+        data-region="popover-region-container"
+        aria-expanded="false"
+        aria-hidden="true"
+        aria-label="Окно уведомления"
+        role="region">
+        <div class="popover-region-header-container">
+            <h3 class="popover-region-header-text" data-region="popover-region-header-text">Уведомления</h3>
+            <div class="popover-region-header-actions" data-region="popover-region-header-actions">        <a class="mark-all-read-button"
+           href="#"
+           title="Пометить все прочитанным"
+           data-action="mark-all-read"
+           role="button">
+            <span class="normal-icon"><img class="icon " alt="Пометить все прочитанным" title="Пометить все прочитанным" src="https://learn.dlink.ru/theme/image.php/adaptable/core/1783943186/t/markasread" /></span>
+            <span class="loading-icon icon-no-margin"><img class="icon " alt="Загрузка" title="Загрузка" src="https://learn.dlink.ru/theme/image.php/adaptable/core/1783943186/i/loading" /></span>
+        </a>
+        <a href="https://learn.dlink.ru/message/notificationpreferences.php?userid=67836"
+           title="Настройка уведомлений">
+            <img class="icon " alt="Настройка уведомлений" title="Настройка уведомлений" src="https://learn.dlink.ru/theme/image.php/adaptable/core/1783943186/i/settings" />
+        </a>
+</div>
+        </div>
+        <div class="popover-region-content-container" data-region="popover-region-content-container">
+            <div class="popover-region-content" data-region="popover-region-content">
+                        <div class="all-notifications"
+            data-region="all-notifications"
+            role="log"
+            aria-busy="false"
+            aria-atomic="false"
+            aria-relevant="additions"></div>
+        <div class="empty-message" tabindex="0" data-region="empty-message">Уведомлений нет</div>
+
+            </div>
+            <span class="loading-icon icon-no-margin"><img class="icon " alt="Загрузка" title="Загрузка" src="https://learn.dlink.ru/theme/image.php/adaptable/core/1783943186/i/loading" /></span>
+        </div>
+                <a class="see-all-link"
+                    href="https://learn.dlink.ru/message/output/popup/notifications.php">
+                    <div class="popover-region-footer-container">
+                        <div class="popover-region-seeall-text">Смотреть все</div>
+                    </div>
+                </a>
+    </div>
+</div>    </div>
+</div>
+
+
+
+<div id="page-header" class="clearfix container">
+
+<div id="logocontainer"><a href=https://learn.dlink.ru><img src=//learn.dlink.ru/pluginfile.php/1/theme_adaptable/logo/1783943186/dlink_white.png alt="logo" id="logo" /></a></div><div id="sitetitle">         
+         </div>
+            <div class="socialbox pull-right">
+                <div class="socialbox"></div>            </div>
+            
+    
+        <div id="course-header">
+                    </div>
+    </div>
+
+
+    <div id="navwrap">
+        <div class="container">
+            <div class="navbar">
+                <nav role="navigation" class="navbar-inner">
+                    <div class="container-fluid">
+                        <a class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </a>
+                        <div class="nav-collapse collapse ">
+                            <ul class="nav navbar-nav"><li><a title="Курсы" href="http://learn.dlink.ru/course/index.php">Курсы</a></li><li><a title="Новости" href="http://learn.dlink.ru/mod/forum/view.php?id=16">Новости</a></li><li class="dropdown"><a href="#cm_submenu_1" class="dropdown-toggle" data-toggle="dropdown" title="Полезные ссылки">Полезные ссылки</a><ul class="dropdown-menu"><li><a title="Проектирование сетей Wi-Fi" href="https://www.dlink.ru/tools/wi-fi/">Проектирование сетей Wi-Fi</a></li><li><a title="Облачный сервис mydlink" href="https://ru.mydlink.com/entrance">Облачный сервис mydlink</a></li></ul></ul>
+        <ul class="nav pull-right">
+           <li class="hbl">
+               <a href="javascript:void(0);" class="moodlezoom" title="Скрыть блоки">
+                   <i class="fa fa-indent fa-lg"></i>
+               <span class="zoomdesc">Скрыть блоки</span>
+           </a>
+       </li>
+       <li class="sbl">
+               <a href="javascript:void(0);" class="moodlezoom" title="Показать блоки">
+               <i class="fa fa-outdent fa-lg"></i>
+               <span class="zoomdesc">Показать блоки</span>
+           </a>
+       </li>
+        <li class="hbll">
+            <a href="javascript:void(0);" class="moodlewidth" title="Во весь экран">
+                <i class="fa fa-expand fa-lg"></i>
+                <span class="zoomdesc">Во весь экран</span>
+            </a>
+        </li>
+        <li class="sbll">
+            <a href="javascript:void(0);" class="moodlewidth" title="Стандартный вид">
+                <i class="fa fa-compress fa-lg"></i>
+                <span class="zoomdesc">Стандартный вид</span>
+            </a>
+            </li>
+        </ul>
+                            <div id="edittingbutton" class="pull-right breadcrumb-button">
+                                                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+</header>
+
+
+<div class="container outercont">
+    <div id="page-content" class="row-fluid">
+        <div id="page-navbar" class="span12"><ul class="breadcrumb"><li><a href="https://learn.dlink.ru/"><i title="Главная" class="fa fa-home fa-lg"></i></a></li><span class="separator"><i class="fa-angle-right fa"></i>
+                             </span><li><span tabindex="0">Мои курсы</span></li><span class="separator"><i class="fa-angle-right fa"></i>
+                             </span><li><span itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb"><a itemprop="url" title="Основы сетевых технологий. Часть 3: Технологии TCP/IP" href="https://learn.dlink.ru/course/view.php?id=122"><span itemprop="title">Основы сетевых технологий. Часть 3: Технологии TCP/IP</span></a></span></li><span class="separator"><i class="fa-angle-right fa"></i>
+                             </span><li><span tabindex="0">Лекция № 8</span></li><span class="separator"><i class="fa-angle-right fa"></i>
+                             </span><li><span itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb"><a itemprop="url" title="Лекция" href="https://learn.dlink.ru/mod/lesson/view.php?id=1373"><span itemprop="title">Протоколы транспортного уровня</span></a></span></li></ul></div>
+        <section id="region-main" class="span9 pull-right">
+            <span class="notifications" id="user-notifications"></span><div role="main"><span id="maincontent"></span><h2>Протоколы транспортного уровня</h2><a name="maincontent" id="maincontent" title="Начало основного содержимого"></a><h3>8.1 Адресация протоколов TCP и UDP</h3><div class="box contents"><div class="no-overflow"><p>На сетевом уровне модели OSI для уникальной идентификации сетевого интерфейса используется сетевой адрес, например, адрес IPv4. Сетевая адресация является механизмом, с помощью которого пакеты маршрутизируются в нужную сеть. На транспортном уровне существует еще один уровень адресации, который обеспечивает возможность приема/передачи данных несколькими сетевыми приложениями, одновременно работающими на одном IP-интерфейсе. Протоколы транспортного уровня ТСР и UDP используют концепцию <b>порта</b> и <b>сокета</b>.</p>
+<p>Большинство передач с использованием протоколов стека TCP/IP имеет форму обмена информацией между программой на одном устройстве с соответствующей программой на другом устройстве. Программа, которая выполняется в текущий момент, называется процессом. Прикладной процесс TCP/IP  — это часть сетевого программного обеспечения, которое отправляет и получает информацию с помощью протоколов стека TCP/IP.</p>
+<p>На узле с поддержкой стека TCP/IP обычно бывает запущено множество процессов, которые отправляют и получают данные. Например, на компьютере может одновременно работать Web-браузер, Skype и сетевая игра. Все эти процессы должны отправлять и получать данные через один и тот же интерфейс, используя протокол IP. Данные от сетевых приложений поступают на транспортный уровень, где они обрабатываются протоколом TCP или  UDP. Далее они передаются на сетевой уровень, где упаковываются в IP-пакеты и отправляются в соответствующие пункты назначения. Передача данных от разных прикладных процессов по одному соединению называется <b>мультиплексированием</b> (multiplexing).</p>
+<p>Одновременно с отправкой данных разных прикладных процессов соответствующим получателям, протокол IP получает множество пакетов, предназначенных для разных прикладных процессов, работающих на этом устройстве. Он пересылает поток несвязанных друг с другом данных на транспортный уровень, который обрабатывает их и далее передает соответствующим процессам. Процесс обратный мультиплексированию называется <b>демультиплексированием</b> (demultiplexing).</p><br>
+<p style="text-align: center;"><img src="https://learn.dlink.ru/pluginfile.php/34990/mod_lesson/page_contents/4685/image_8_1.png" alt="" width="602" height="389" role="presentation" class="img-responsive atto_image_button_text-bottom"></p>
+<p style="text-align: center;"><b>Рис. 8.1</b> Демультиплексирование на основе портов</p><br>
+<p>Сетевые приложения используют <b>клиент/серверную</b> модель работы: <b>клиентский процесс</b> обычно запускается на клиентском устройстве и инициирует взаимодействие с сервером с целью выполнения какой-либо функции; <b>серверный процесс</b>, обычно запускаемый на аппаратном сервере, принимает запросы клиентов и отвечает на них. Классическим примером является запрос Web-страницы с Web-сервера с помощью протокола HTTP. Web-браузер является HTTP-клиентом, который отправляет запросы на HTTP (Web)-сервер.</p>
+<p>Когда сетевой уровень получает IP-пакет, содержащий данные для транспортного уровня, он должен передать его дальше. Для того чтобы определить протокол-получатель транспортного уровня, необходимо проверить поле Protocol (IPv4) или Next Header (IPv6). В этих полях содержится код, идентифицирующий протокол, которому предназначены данные. Так как большинство приложений используют либо протокол TCP, либо UDP, то полученный на сетевом уровне пакет передается одному из этих протоколов. Протоколы TCP и UDP могут одновременно использоваться множеством прикладных процессов и поэтому должны уметь отличать один прикладной процесс от другого. Для этого используется адрес транспортного уровня, называемый <b>порт</b> (port).</p>
+<p>Порт — это 16-битный номер, служащий для идентификации протокола высокого уровня или прикладного процесса (программы), которому должны быть доставлены входящие данные. Номера портов могут принимать значения от 0 до 65&nbsp;535. Протоколы TCP и UDP используют одинаковый диапазон номеров, но при этом они независимы друг от друга.</p>
+<p>В форматах сообщений TCP и UDP присутствуют два адресных поля: <b>Source Port</b> и Destination Port. Они идентифицируют прикладные процессы на машине отправителя и машине получателя.</p>
+<p>Централизованно управляет адресным пространством номеров портов IANA. Спектр номеров портов разделен на три диапазона:</p>
+<ul>
+<li><b>Общеизвестные порты</b> (Well Known Port), диапазон от 0 до 1023. Этот диапазон номеров назначается IANA и зарезервирован для стандартных протоколов (таблица 8.1). В большинстве случаев эти номера портов используются серверами, такими как Web-сервер, FTP-сервер и подобными. По этой причине их иногда называют системными портами (System Port). Общеизвестные порты позволяют клиентам найти серверы без дополнительной конфигурационной информации.</li>
+<li><b>Зарегистрированные порты</b> (Registered Port), диапазон от 1024 до 49&nbsp;151. Эти номера портов зарезервированы для использования серверными приложениями, которые не стандартизированы. Для того чтобы такие приложения не конфликтовали друг с другом, IANA назначает им номера из этого диапазона. Например, кто-то создал серверное приложение и обращается в IANA с просьбой зарегистрировать один из номеров для него. После утверждения IANA регистрирует номер порта и присваивает его этому приложению. Поскольку номера из этого диапазона запрашиваются пользователями, они также иногда называются пользовательскими (User Port).</li>
+<li><b>Динамические</b> (Dynamic)/<b>частные</b> (Private) или <b>эфемерные</b> (Ephemeral) порты, диапазон от 49&nbsp;152 до 65&nbsp;535. Эти номера портов не назначаются и не регистрируются IANA.</li><br>
+</ul>
+<p><b>Таблица 8.1</b>. Общеизвестные номера портов TCP и UDP</p>
+<table border="1">
+<tbody>
+<tr>
+<th>Номер порта&nbsp;</th>
+<th>Транспортный протокол&nbsp;</th>
+<th>Сервис&nbsp;</th>
+</tr>
+<tr>
+<td>20</td>
+<td>TCP</td>
+<td>File Transfer Protocol (FTP) — данные</td>
+</tr>
+<tr>
+<td>21</td>
+<td>TCP</td>
+<td>File Transfer Protocol (FTP) — управление</td>
+</tr>
+<tr>
+<td>22</td>
+<td>TCP, UDP</td>
+<td>Secure Shell (SSH)</td>
+</tr>
+<tr>
+<td>23</td>
+<td>TCP, UDP</td>
+<td>Telnet</td>
+</tr>
+<tr>
+<td>25</td>
+<td>TCP</td>
+<td>Simple Mail Transfer Protocol (SMTP)</td>
+</tr>
+<tr>
+<td>49</td>
+<td>TCP, UDP</td>
+<td>Login Host Protocol (TACACS)</td>
+</tr>
+<tr>
+<td>53</td>
+<td>TCP, UDP</td>
+<td>Domain Name Server</td>
+</tr>
+<tr>
+<td>67</td>
+<td>UDP</td>
+<td>Bootstrap Protocol/DHCPv4 Server</td>
+</tr>
+<tr>
+<td>68</td>
+<td>UDP</td>
+<td>Bootstrap Protocol/DHCPv4 Client</td>
+</tr>
+<tr>
+<td>69</td>
+<td>UDP</td>
+<td>Trivial File Transfer Protocol (TFTP)</td>
+</tr>
+<tr>
+<td>80</td>
+<td>TCP, UDP</td>
+<td>HyperText Transfer Protocol (HTTP)</td>
+</tr>
+<tr>
+<td>109</td>
+<td>TCP, UDP</td>
+<td>Post Office Protocol — Version 2 (POP2)</td>
+</tr>
+<tr>
+<td>110</td>
+<td>TCP, UDP</td>
+<td>Post Office Protocol — Version 3 (POP3)</td>
+</tr>
+<tr>
+<td>123</td>
+<td>TCP, UDP</td>
+<td>Network Time Protocol (NTP)</td>
+</tr>
+<tr>
+<td>161</td>
+<td>TCP, UDP</td>
+<td>Simple Network Management Protocol (SNMP)</td>
+</tr>
+<tr>
+<td>389</td>
+<td>TCP, UDP</td>
+<td>Lightweight Directory Access Protocol (LDAP)</td>
+</tr>
+<tr>
+<td>443</td>
+<td>TCP, UDP</td>
+<td>HTTP protocol over TLS/SSL (HTTPS)</td>
+</tr>
+<tr>
+<td>500</td>
+<td>UDP</td>
+<td>IPSec Internet Key Exchange (IKE)</td>
+</tr>
+<tr>
+<td>520</td>
+<td>UDP</td>
+<td>Routing Information Protocol (RIP)</td>
+</tr>
+<tr>
+<td>521</td>
+<td>UDP</td>
+<td>Routing Information Protocol Next Generation (RIPng)</td>
+</tr>
+<tr>
+<td>546</td>
+<td>TCP, UDP</td>
+<td>DHCPv6 Client</td>
+</tr>
+<tr>
+<td>547</td>
+<td>TCP, UDP</td>
+<td>DHCPv6 Server</td>
+</tr>
+<tr>
+<td>989</td>
+<td>TCP, UDP</td>
+<td>FTP over TLS/SSL (FTPS) — данные</td>
+</tr>
+<tr>
+<td>990</td>
+<td>TCP, UDP</td>
+<td>FTP over TLS/SSL (FTPS) — управление</td>
+</tr>
+</tbody>
+</table><br>
+<p><b>Таблица 8.2.</b> Зарегистрированные номера портов TCP и UDP</p>
+<table border="1">
+<tbody>
+<tr>
+<th>Номер порта&nbsp;</th>
+<th>Транспортный протокол&nbsp;</th>
+<th>Сервис&nbsp;</th>
+</tr>
+<tr>
+<td>1701</td>
+<td>TCP, UDP</td>
+<td>Layer Two Tunneling Protocol (L2TP)</td>
+</tr>
+<tr><td>1723</td>
+<td>TCP, UDP</td>
+<td>Point-To-Point Tunneling Protocol (PPTP)</td>
+</tr>
+<tr><td>2049</td>
+<td>TCP, UDP</td>
+<td>Network File System (NFS)</td>
+</tr>
+</tbody>
+</table><br>
+<p>Общеизвестные и зарегистрированные номера портов требуются серверным процессам, так как клиент должен их знать, чтобы начать процесс передачи данных с использованием TCP или UDP. Когда клиент отправляет запрос, в поле <b>Destination Port</b> блока данных TCP или UDP он указывает общеизвестный или зарегистрированный номер порта приложения, которому предназначены данные.</p>
+<p>Сервер, в отличие от клиента, не инициирует начало передачи данных. При отправке ответа клиенту он не должен указывать общеизвестные или зарегистрированные номера портов. Другими словами, клиентские процессы не могут использовать общеизвестные или зарегистрированные номера портов. Причиной этого является то, что на каком-нибудь устройстве одновременно может быть запущено клиентское и серверное приложение, использующее одинаковый сетевой протокол. Если сервер получит, например, HTTP-запрос на порт 80 от клиентского процесса такого устройства и отправит ему ответ на порт 80, то ответ получит не клиентское приложение, инициировавшее запрос, а серверное.</p>
+<p>Для того чтобы отправить ответ клиентскому приложению, сервер должен знать, какой номер порта оно использует. Каждый раз, когда клиентский процесс инициирует передачу данных по TCP или UDP, ему динамически назначается временный или <b>эфемерный номер порта</b>, который будет использоваться для данного обмена. Номер порта выбирается псевдослучайным образом из диапазона динамических портов. Таким образом, когда клиентский процесс отправляет запрос серверу, в поле <b>Source Port </b>блока данных TCP или UDP он указывает свой динамически назначенный номер порта, а в поле <b>Destination Port</b> — общеизвестный или зарегистрированный номер порта серверного процесса. При отправлении ответа клиентскому приложению, серверное приложение в поле Source Port указывает свой общеизвестный или зарегистрированный номер порта, в поле  Destination Port — номер порта из запроса клиента.</p><br>
+<p style="text-align: center;"><img src="https://learn.dlink.ru/pluginfile.php/34990/mod_lesson/page_contents/4685/image_8_2.png" alt="" width="950" height="264" role="presentation" class="img-responsive atto_image_button_text-bottom"></p>
+<p style="text-align: center;"><b>Рис. 8.2</b> Запрос, отправленный клиентом Web-серверу</p><br><br>
+<p style="text-align: center;"><img src="https://learn.dlink.ru/pluginfile.php/34990/mod_lesson/page_contents/4685/image_8_3.png" alt="" width="950" height="266" role="presentation" class="img-responsive atto_image_button_text-bottom"></p>
+<p style="text-align: center;"><b>Рис. 8.3</b> Ответ Web-сервера клиенту</p><br>
+<p>Однако из этого правила есть исключения. Для протоколов DHCPv4 и DHCPv6 определены общеизвестные номера портов, как для серверных, так и клиентских процессов.</p>
+<p>Для однозначной идентификации прикладного процесса TCP/IP на устройстве используется комбинация IP-адреса интерфейса, через который идет обмен данными, и номера порта транспортного протокола. Этот комбинированный адрес называется сокет (socket). Для указания сокета используется следующая нотация:</p>
+<pre>&lt;IP Address&gt;:&lt;Port Number&gt;</pre>
+<p>Например, если HTTP-сервер работает по адресу 192.168.90.90, соответствующий ему сокет на этом сайте будет 192.168.90.90:80.</p>
+<p>Иногда вместо IP-адреса может использоваться имя узла (host name). В этом случае нотация будет следующей:</p>
+<pre>&lt;Host Name&gt;:&lt;Port Number&gt;</pre>
+<p>Сокет является фундаментальной концепцией работы сетевого программного обеспечения TCP/IP. Он является основой для программного интерфейса (API) с аналогичным названием. Версия API для Windows называется Windows Sockets или WinSock. Эти API позволяют приложениям использовать TCP/IP для коммуникаций.</p>
+<p>Обмен данными между парой устройств состоит из серии сообщений, отправляемых с сокета одного устройства на сокет другого. В один момент времени на каждом устройстве может быть множество активных TCP-подключений. Эти подключения должны обслуживаться и поэтому требуют уникальной идентификации. Каждое соединение уникально идентифицируется с помощью комбинации сокетов двух взаимодействующих процессов — локального и удаленного:</p>
+<pre>&lt;local IP Address&gt;:&lt;local Port Number&gt;, &lt;remote IP Address&gt;:&lt;remote Port Number&gt;</pre>
+<p>В отличие от TCP, UDP не устанавливает соединения. Тем не менее, пара сокетов может использоваться для идентификации взаимодействующих по UDP процессов, но не имеет большого значения как в TCP.</p></div></div><div class="box branchbuttoncontainer horizontal"><div class="singlebutton"><form method="post" action="https://learn.dlink.ru/mod/lesson/continue.php"><div><input type="submit" value="Назад" /><input type="hidden" name="id" value="1373" /><input type="hidden" name="pageid" value="4685" /><input type="hidden" name="sesskey" value="3Qm1TFnEp0" /><input type="hidden" name="jumpto" value="-40" /></div></form></div>
+<div class="singlebutton"><form method="post" action="https://learn.dlink.ru/mod/lesson/continue.php"><div><input type="submit" value="Продолжить" /><input type="hidden" name="id" value="1373" /><input type="hidden" name="pageid" value="4685" /><input type="hidden" name="sesskey" value="3Qm1TFnEp0" /><input type="hidden" name="jumpto" value="-1" /></div></form></div></div><div class="box progress_bar"><div>Вы прошли 7% лекции<div><div class="progress"><div class="progress-bar bar" role="progressbar" style="width: 7%" aria-valuenow="7" aria-valuemin="0" aria-valuemax="100">7%</div></div></div></div></div>        </section>
+
+        <aside id="block-region-side-post" class="span3 desktop-first-column block-region" data-blockregion="side-post" data-droptarget="1"><a class="skip skip-block" id="fsb-1" href="#sb-1">Пропустить Меню лекции</a><div class="menu block block_fake" data-block="_fake"><div class="header"><div class="title"><div class="block_action"></div><h2>Меню лекции</h2></div></div><div class="content"><a href="#maincontent" class="accesshide">Пропустить навигацию</a>
+<div class="menuwrapper">
+<ul>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1373&amp;pageid=4684">8 Протоколы транспортного уровня</a></li>
+<li class="selected">8.1 Адресация протоколов TCP и UDP</li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1373&amp;pageid=4686">8.2 Протокол UDP</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1373&amp;pageid=4687">8.2.1 Формат дейтаграммы UDP</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1373&amp;pageid=4688">8.3 Протокол TCP</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1373&amp;pageid=4689">8.3.1 Сегмент TCP</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1373&amp;pageid=4690">8.3.2 Модель управления TCP-соединением</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1373&amp;pageid=4691">8.3.3 Установка соединения TCP</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1373&amp;pageid=4692">8.3.4 TCP Fast Open</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1373&amp;pageid=4693">8.3.5 Подтверждения и повторная передача</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1373&amp;pageid=4694">8.3.6 Завершение соединения TCP</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1373&amp;pageid=4695">8.3.7 Механизм скользящего окна</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1373&amp;pageid=4696">8.3.8 Контроль и предотвращение перегрузки в TCP</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1373&amp;pageid=4697">8.3.9 Явное уведомление о перегрузке (ECN)</a></li>
+<li class="notselected"><a href="https://learn.dlink.ru/mod/lesson/view.php?id=1373&amp;pageid=4698">8.3.10 Функция Virtual Server</a></li>
+</ul>
+</div>
+</div></div><span class="skip-block-to" id="sb-1"></span></aside>    </div>
+</div>
+
+
+<footer id="page-footer">
+
+<div id="course-footer"></div>
+                <div class="container blockplace1"><div class="row-fluid"><div class="left-col span12"><a href="https://learn.dlink.ru/local/staticpage/view.php?page=Agr">Соглашение об использовании сайта</a>
+         
+         
+         
+         </div></div></div>    <div class="info container2 clearfix">
+        <div class="container">
+            <div class="row-fluid">
+                <div class="span8">
+D-Link © 2011–2026                </div>
+
+                <div class="span4">
+                    <div class="tool_dataprivacy"><a href="https://learn.dlink.ru/admin/tool/dataprivacy/summary.php">Сводка хранения данных</a></div><a href="https://download.moodle.org/mobile?version=2018120301.04&amp;lang=ru&amp;iosappid=633359593&amp;androidappid=com.moodle.moodlemobile">Скачать мобильное приложение</a>                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+<a class="back-to-top" href="#top" ><i class="fa fa-angle-up "></i></a>
+
+
+
+  <script type="text/javascript">
+//<![CDATA[
+var require = {
+    baseUrl : 'https://learn.dlink.ru/lib/requirejs.php/1727702153/',
+    // We only support AMD modules with an explicit define() statement.
+    enforceDefine: true,
+    skipDataMain: true,
+    waitSeconds : 0,
+
+    paths: {
+        jquery: 'https://learn.dlink.ru/lib/javascript.php/1727702153/lib/jquery/jquery-3.2.1.min',
+        jqueryui: 'https://learn.dlink.ru/lib/javascript.php/1727702153/lib/jquery/ui-1.12.1/jquery-ui.min',
+        jqueryprivate: 'https://learn.dlink.ru/lib/javascript.php/1727702153/lib/requirejs/jquery-private'
+    },
+
+    // Custom jquery config map.
+    map: {
+      // '*' means all modules will get 'jqueryprivate'
+      // for their 'jquery' dependency.
+      '*': { jquery: 'jqueryprivate' },
+      // Stub module for 'process'. This is a workaround for a bug in MathJax (see MDL-60458).
+      '*': { process: 'core/first' },
+
+      // 'jquery-private' wants the real jQuery module
+      // though. If this line was not here, there would
+      // be an unresolvable cyclic dependency.
+      jqueryprivate: { jquery: 'jquery' }
+    }
+};
+
+//]]>
+</script>
+<script type="text/javascript" src="https://learn.dlink.ru/lib/javascript.php/1727702153/lib/requirejs/require.min.js"></script>
+<script type="text/javascript">
+//<![CDATA[
+require(['core/first'], function() {
+;
+require(["media_videojs/loader"], function(loader) {
+    loader.setUp(function(videojs) {
+        videojs.options.flash.swf = "https://learn.dlink.ru/media/player/videojs/videojs/video-js.swf";
+videojs.addLanguage("ru",{
+ "Play": "Воспроизвести",
+ "Pause": "Приостановить",
+ "Current Time": "Текущее время",
+ "Duration Time": "Продолжительность",
+ "Remaining Time": "Оставшееся время",
+ "Stream Type": "Тип потока",
+ "LIVE": "ОНЛАЙН",
+ "Loaded": "Загрузка",
+ "Progress": "Прогресс",
+ "Fullscreen": "Полноэкранный режим",
+ "Non-Fullscreen": "Неполноэкранный режим",
+ "Mute": "Без звука",
+ "Unmute": "Со звуком",
+ "Playback Rate": "Скорость воспроизведения",
+ "Subtitles": "Субтитры",
+ "subtitles off": "Субтитры выкл.",
+ "Captions": "Подписи",
+ "captions off": "Подписи выкл.",
+ "Chapters": "Главы",
+ "Close Modal Dialog": "Закрыть модальное окно",
+ "Descriptions": "Описания",
+ "descriptions off": "описания выкл.",
+ "Audio Track": "Звуковая дорожка",
+ "You aborted the media playback": "Вы прервали воспроизведение видео",
+ "A network error caused the media download to fail part-way.": "Ошибка сети вызвала сбой во время загрузки видео.",
+ "The media could not be loaded, either because the server or network failed or because the format is not supported.": "Невозможно загрузить видео из-за сетевого или серверного сбоя либо формат не поддерживается.",
+ "The media playback was aborted due to a corruption problem or because the media used features your browser did not support.": "Воспроизведение видео было приостановлено из-за повреждения либо в связи с тем, что видео использует функции, неподдерживаемые вашим браузером.",
+ "No compatible source was found for this media.": "Совместимые источники для этого видео отсутствуют.",
+ "The media is encrypted and we do not have the keys to decrypt it.": "Видео в зашифрованном виде, и у нас нет ключей для расшифровки.",
+ "Play Video": "Воспроизвести видео",
+ "Close": "Закрыть",
+ "Modal Window": "Модальное окно",
+ "This is a modal window": "Это модальное окно.",
+ "This modal can be closed by pressing the Escape key or activating the close button.": "Модальное окно можно закрыть нажав Esc или кнопку закрытия окна.",
+ ", opens captions settings dialog": ", откроется диалог настройки подписей",
+ ", opens subtitles settings dialog": ", откроется диалог настройки субтитров",
+ ", opens descriptions settings dialog": ", откроется диалог настройки описаний",
+ ", selected": ", выбрано"
+});
+
+    });
+});;
+require(["theme_adaptable/bsoptions"], function(amd) { amd.init(false); });;
+require(["block_settings/settingsblock"], function(amd) { amd.init("3787", null); });;
+
+require(['core/yui'], function(Y) {
+    M.util.init_skiplink(Y);
+});
+;
+
+require(['jquery', 'message_popup/notification_popover_controller'], function($, controller) {
+    var container = $('#nav-notification-popover-container');
+    var controller = new controller(container);
+    controller.registerEventListeners();
+    controller.registerListNavigationEventListeners();
+});
+;
+require(["core/log"], function(amd) { amd.setConfig({"level":"warn"}); });;
+require(["core/page_global"], function(amd) { amd.init(); });
+});
+//]]>
+</script>
+<script type="text/javascript" src="https://learn.dlink.ru/theme/javascript.php/adaptable/1783943186/footer"></script>
+<script type="text/javascript">
+//<![CDATA[
+M.str = {"moodle":{"lastmodified":"\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0435\u0435 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0435","name":"\u041d\u0430\u0437\u0432\u0430\u043d\u0438\u0435","error":"\u041e\u0448\u0438\u0431\u043a\u0430","info":"\u0418\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u044f","yes":"\u0414\u0430","no":"\u041d\u0435\u0442","ok":"OK","cancel":"\u041e\u0442\u043c\u0435\u043d\u0430","confirm":"\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044c","areyousure":"\u0412\u044b \u0443\u0432\u0435\u0440\u0435\u043d\u044b?","closebuttontitle":"\u0417\u0430\u043a\u0440\u044b\u0442\u044c","unknownerror":"\u041d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u0430\u044f \u043e\u0448\u0438\u0431\u043a\u0430"},"repository":{"type":"\u0422\u0438\u043f","size":"\u0420\u0430\u0437\u043c\u0435\u0440","invalidjson":"\u041d\u0435\u0432\u0435\u0440\u043d\u0430\u044f \u0441\u0442\u0440\u043e\u043a\u0430 JSON","nofilesattached":"\u041d\u0435 \u043f\u0440\u0438\u043a\u0440\u0435\u043f\u043b\u0435\u043d \u043d\u0438 \u043e\u0434\u0438\u043d \u0444\u0430\u0439\u043b","filepicker":"\u0412\u044b\u0431\u043e\u0440 \u0444\u0430\u0439\u043b\u0430","logout":"\u0412\u044b\u0445\u043e\u0434","nofilesavailable":"\u041d\u0435\u0442 \u043d\u0438 \u043e\u0434\u043d\u043e\u0433\u043e \u0444\u0430\u0439\u043b\u0430","norepositoriesavailable":"\u041a \u0441\u043e\u0436\u0430\u043b\u0435\u043d\u0438\u044e, \u043d\u0438 \u043e\u0434\u043d\u043e \u0438\u0437 \u0412\u0430\u0448\u0438\u0445 \u0442\u0435\u043a\u0443\u0449\u0438\u0445 \u0445\u0440\u0430\u043d\u0438\u043b\u0438\u0449 \u0444\u0430\u0439\u043b\u043e\u0432 \u043d\u0435 \u043c\u043e\u0436\u0435\u0442 \u0432\u0435\u0440\u043d\u0443\u0442\u044c \u0444\u0430\u0439\u043b\u044b \u0432 \u0437\u0430\u043f\u0440\u0430\u0448\u0438\u0432\u0430\u0435\u043c\u043e\u043c \u0444\u043e\u0440\u043c\u0430\u0442\u0435.","fileexistsdialogheader":"\u0424\u0430\u0439\u043b \u0441\u043e\u0437\u0434\u0430\u043d","fileexistsdialog_editor":"\u0424\u0430\u0439\u043b \u0441 \u044d\u0442\u0438\u043c \u0438\u043c\u0435\u043d\u0435\u043c \u0443\u0436\u0435 \u0431\u044b\u043b \u043f\u0440\u0438\u043a\u0440\u0435\u043f\u043b\u0435\u043d \u043a \u0440\u0435\u0434\u0430\u043a\u0442\u0438\u0440\u0443\u0435\u043c\u043e\u043c\u0443 \u0442\u0435\u043a\u0441\u0442\u0443","fileexistsdialog_filemanager":"\u0424\u0430\u0439\u043b \u0441 \u044d\u0442\u0438\u043c \u0438\u043c\u0435\u043d\u0435\u043c \u0443\u0436\u0435 \u0431\u044b\u043b \u043f\u0440\u0438\u043a\u0440\u0435\u043f\u043b\u0435\u043d","renameto":"\u041f\u0435\u0440\u0435\u0438\u043c\u0435\u043d\u043e\u0432\u0430\u0442\u044c \u0432 \u00ab{$a}\u00bb","referencesexist":"\u0415\u0441\u0442\u044c \u043f\u0441\u0435\u0432\u0434\u043e\u043d\u0438\u043c\u044b\/\u044f\u0440\u043b\u044b\u043a\u0438 \u0444\u0430\u0439\u043b\u043e\u0432 ({$a}), \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u044e\u0442 \u044d\u0442\u043e\u0442 \u0444\u0430\u0439\u043b \u0432 \u043a\u0430\u0447\u0435\u0441\u0442\u0432\u0435 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0430","select":"\u0412\u044b\u0431\u0440\u0430\u0442\u044c"},"admin":{"confirmdeletecomments":"\u0412\u044b \u0443\u0432\u0435\u0440\u0435\u043d\u044b \u0432 \u0442\u043e\u043c, \u0447\u0442\u043e \u0441\u043e\u0431\u0438\u0440\u0430\u0435\u0442\u0435\u0441\u044c \u0443\u0434\u0430\u043b\u0438\u0442\u044c \u043a\u043e\u043c\u043c\u0435\u043d\u0442\u0430\u0440\u0438\u0438?","confirmation":"\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u0438\u0435"}};
+//]]>
+</script>
+<script type="text/javascript">
+//<![CDATA[
+(function() {Y.use("moodle-filter_glossary-autolinker",function() {M.filter_glossary.init_filter_autolinking({"courseid":0});
+});
+Y.use("moodle-filter_mathjaxloader-loader",function() {M.filter_mathjaxloader.configure({"mathjaxconfig":"\nMathJax.Hub.Config({\n    config: [\"Accessible.js\", \"Safe.js\"],\n    errorSettings: { message: [\"!\"] },\n    skipStartupTypeset: true,\n    messageStyle: \"none\"\n});\n","lang":"ru"});
+});
+M.util.help_popups.setup(Y);
+ M.util.js_pending('random6b0de31e1203a3'); Y.on('domready', function() { M.util.js_complete("init");  M.util.js_complete('random6b0de31e1203a3'); });
+})();
+//]]>
+</script>
+
+</div>
+
+
+</body>
+</html>

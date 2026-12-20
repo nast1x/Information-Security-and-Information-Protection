@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Конспект — {title}</title>
+<style>
+  body { font-family: 'Open Sans', Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; line-height: 1.6; color: #222; background: #fff; }
+  h1 { color: #009688; text-align: center; margin-bottom: 30px; }
+  h2 { color: #009688; border-bottom: 2px solid #009688; padding-bottom: 6px; margin-top: 40px; }
+  h3 { color: #00695c; margin-top: 30px; }
+  h4 { color: #004d40; margin-top: 25px; }
+  table { border-collapse: collapse; margin: 15px 0; width: 100%; }
+  td, th { border: 1px solid #bbb; padding: 8px 12px; vertical-align: top; }
+  th { background-color: #f0f0f0; }
+  img { max-width: 100%; height: auto; display: block; margin: 10px auto; }
+  .toc { background: #f8f9fa; padding: 20px 30px; border-radius: 8px; border: 1px solid #e9ecef; margin-bottom: 40px; }
+  .toc ul { list-style-type: none; padding-left: 0; }
+  .toc li { margin-bottom: 8px; }
+  .toc a { color: #00796b; text-decoration: none; font-weight: 500; }
+  .toc a:hover { text-decoration: underline; color: #004d40; }
+  .page { margin-bottom: 60px; padding-top: 20px; border-bottom: 1px dashed #ccc; }
+  .page-title { font-size: 1.8em; color: #00695c; margin: 0 0 20px 0; font-weight: bold; }
+  .no-overflow { overflow: visible !important; }
+</style>
+</head>
+<body>
+<h1>Конспект лекций<br><small>Объединенный документ</small></h1>
+<div class="toc">
+<h2 style="margin-top:0; border:none;">Содержание</h2>
+<ul>
+<li><a href="#page1">10. Маршрутизация на основе политик</a></li>
+</ul>
+</div>
+<div class="page" id="page1">
+<div class="page-title">10. Маршрутизация на основе политик</div>
+<p>Стандартная маршрутизация заключается в поиске оптимального пути для передачи пакета в таблице маршрутизации по его IP-адресу назначения, используя записи в таблице маршрутизации. Записи в таблице маршрутизации могут создаваться вручную администратором
+    сети в процессе конфигурации устройства или автоматически — с помощью протоколов динамической маршрутизации.</p>
+<p><i>Маршрутизация на основе политик</i> (Policy Based Routing, PBR) — это метод, который позволяет выполнять маршрутизацию
+пакетов на основе заданных правил, используя для этого альтернативные (пользовательские) таблицы маршрутизации.</p>
+<p>PBR можно применять для:</p>
+<ul>
+<li>приоритизации трафика, отправляя чувствительные к задержкам данные по высокоскоростному каналу, при наличии нескольких каналов связи с разными характеристиками;</li>
+<li>балансировки нагрузки в случае подключения к нескольким провайдерам услуг;</li>
+<li>направления трафика через различные типы соединений (VPN, обычный интерфейс WAN).</li>
+</ul><br/>
+<p>С точки зрения информационной безопасности PBR позволяет реализовать сегментацию трафика, изолировать критические потоки данных, а также обеспечивать соблюдение политик безопасной передачи информации в зависимости от её классификации или источника.</p>
+<p>PBR работает на основе правил маршрутизации. Основная идея заключается в том, что можно сравнивать параметры пакетов с определёнными критериями и указывать системе, какую таблицу маршрутизации использовать для поиска маршрута. Это позволяет создавать
+    разные маршруты до одного и того же пункта назначения в зависимости от характеристик трафика.</p>
+<p>В сервисных маршрутизаторах DSA-2xxx правила можно создавать с использованием следующих критериев:</p>
+<ul>
+<li>сеть источника;</li>
+<li>интерфейс источника;</li>
+<li>сеть назначения;</li>
+<li>интерфейс назначения;</li><li>значение FWMark пакета.</li>
+</ul><br/>
+<p>Каждому правилу маршрутизации назначается приоритет, который определяет очередность его проверки системой. Правила упорядочены по возрастанию номеров приоритетов. При каждом поиске маршрута система последовательно проверяет все правила, пока первое из
+    них не совпадет с параметрами пакета. При первом совпадении параметров выполняется поиск маршрута в указанной таблице маршрутизации. Если маршрут не найдет, и правило не последнее в списке, продолжается поиск очередного совпадения параметров пакета
+    с критериями. При совпадении выполняется поиск маршрута в таблице маршрутизации. Если ни одно из правил не подходит или маршрут не найден, пакет будет отброшен.</p>
+<p>После определения маршрута пакет обрабатывается набором правил фильтрации. Если правилами предусмотрено преобразование адресов (например, SNAT или MASQUERADE), оно выполняется после выбора таблицы маршрутизации. Важно отметить, что поиск маршрута и определение
+    интерфейса назначения осуществляются в выбранной таблице до преобразования адреса, что обеспечивает корректность маршрутизации и соблюдение политик безопасности.</p>
+<p>По умолчанию в DSA-2xxx существуют три таблицы маршрутизации: <i>local</i>, <i>main</i> и <i>default</i>, для которых системой определен набор правил.</p><br/>
+<p style="text-align: center;"><img alt="Правила маршрутизации по умолчанию в DSA-xxx" class="img-responsive atto_image_button_text-bottom" height="157" src="https://learn.dlink.ru/pluginfile.php/85753/mod_lesson/page_contents/5959/Image_10_1.jpg" width="450"/></p>
+<p style="text-align: center;"><b>Рис. 10.1</b> Правила маршрутизации по умолчанию в DSA-2xxx</p><br/>
+<p>Как видно на Рис. 10.1 между значениями приоритетов правил маршрутизации, указывающих на таблицы <i>local</i> и <i>main</i>, существует большой промежуток. В этот промежуток вставляются правила, ссылающиеся на пользовательские таблицы маршрутизации. Для
+    этого существует следующая причина: если пакет не соответствует критериям, определенным в пользовательском правиле или не найдено совпадений в пользовательской таблице маршрутизации, на которую оно указывает, система продолжит проверку других правил,
+    включая правила по умолчанию.</p>
+<p>В сервисных маршрутизаторах DSA-2xxx приоритет правила формируется следующим образом: номер экземпляра правила, указанный в настройках Web-интерфейса, умножается на 100.</p>
+<p>Если при настройке правила система обнаружит, что правило с таким приоритетом уже создано, то значение приоритета существующего и следующих за ним правил будет увеличено на 100.</p><br/>
+<p style="text-align: center;"><img alt="Правила маршрутизации в DSA-xxx" class="img-responsive atto_image_button_text-bottom" height="313" src="https://learn.dlink.ru/pluginfile.php/85753/mod_lesson/page_contents/5959/Image_10_2.png" width="550"/></p>
+<p style="text-align: center;"><b>Рис. 10.2</b> Правила маршрутизации в DSA-2xxx</p><br/>
+<p>Если у правил одинаковый приоритет, они будут проверяться в том порядке, в котором были добавлены в систему.</p>
+<p>Для каждого созданного на DSA-2xxx WAN-соединения и группы соединений правило маршрутизации добавляется автоматически.</p>
+<p>Рассмотрим пример. Предположим, что в здании имеется два офиса, которые подключаются к разным провайдерам услуг. Трафик из офиса 1 (IP-адреса 192.168.10.2/24 — 192.168.10.31/24) должен проходить через интерфейс WAN_1 (имя соединения ISP_1) маршрутизатора
+    DSA-2xxx; трафик из офиса 2 (IP-адреса 192.168.10.32/24 — 192.168.10.63/24) должен проходить через интерфейс WAN_2 (имя соединения ISP_2) маршрутизатора DSA-2xxx.</p><br/>
+<p style="text-align: center;"><img alt="Схема сети" class="img-responsive atto_image_button_text-bottom" height="326" src="https://learn.dlink.ru/pluginfile.php/85753/mod_lesson/page_contents/5959/image_10_3.png?time=1770709548778" width="650"/><br/></p>
+<p style="text-align: center;"><b>Рис. 10.3</b> Схема сети</p><br/>
+<p>Предположим, что на маршрутизаторе DSA-2xxx выполнена настройка интерфейсов WAN_1 и WAN_2 для подключения к разным провайдерам. </p><p style="text-align: center;"><img alt="Список WAN-соединений" class="img-responsive atto_image_button_text-bottom" height="240" src="https://learn.dlink.ru/pluginfile.php/85753/mod_lesson/page_contents/5959/Image_10_4%20%281%29.jpg" width="649"/><br/></p><p style="text-align: center;"><b>Рис. 10.4</b> Список WAN-соединений</p><p>Содержимое таблицы маршрутизации <i>main</i> показано на рисунке 10.5. Таблицы маршрутизации static_1 и static_2 для WAN-соединений ISP_1 и ISP_2 будут созданы автоматически (Рис. 10.6, 10.7).</p><br/>
+<p style="text-align: center;"><img alt="Записи о маршрутах в таблице main" class="img-responsive atto_image_button_text-bottom" height="335" src="https://learn.dlink.ru/pluginfile.php/85753/mod_lesson/page_contents/5959/Image_10_4.jpg" width="650"/></p>
+<p style="text-align: center;"><b>Рис. 10.5</b> Записи о маршрутах в таблице main</p><br/>
+<p style="text-align: center;"><img alt="Записи о маршрутах в таблице static_1" class="img-responsive atto_image_button_text-bottom" height="247" src="https://learn.dlink.ru/pluginfile.php/85753/mod_lesson/page_contents/5959/Image_10_5.jpg" width="650"/></p>
+<p style="text-align: center;"><b>Рис. 10.6</b> Записи о маршрутах в таблице static_1</p><br/>
+<p style="text-align: center;"><img alt="Записи о маршрутах в таблице static_2" class="img-responsive atto_image_button_text-bottom" height="248" src="https://learn.dlink.ru/pluginfile.php/85753/mod_lesson/page_contents/5959/Image_10_6.jpg" width="650"/></p>
+<p style="text-align: center;"><b>Рис. 10.7</b> Записи о маршрутах в таблице static_2</p><br/>
+<p>Правила маршрутизации, сформированные на маршрутизаторе по умолчанию, показаны на Рис. 10.8.</p><br/>
+<div style="text-align: center;"><img alt="Правила маршрутизации, созданные по умолчанию" class="img-responsive atto_image_button_text-bottom" height="160" src="https://learn.dlink.ru/pluginfile.php/85753/mod_lesson/page_contents/5959/Image_10_7.jpg" width="480"/></div>
+<p></p>
+<p style="text-align: center;"><b>Рис. 10.8</b> Правила маршрутизации, созданные по умолчанию</p><br/>
+<p>Для решения поставленной задачи нужно создать пользовательские правила маршрутизации, направляющие трафик из разных офисов через соответствующие WAN-интерфейсы. Это позволяет не только распределить нагрузку, но и изолировать трафик между офисами, что
+    повышает безопасность и управляемость сети.</p>
+<p>Создадим два правила маршрутизации, которые позволят на основе IP-адреса и интерфейса источника выбирать соответствующую таблицу маршрутизации для поиска нужного маршрута.</p><br/>
+<div style="text-align: center;"><img alt="Настройка пользовательских правил маршрутизации" class="img-responsive atto_image_button_text-bottom" height="448" src="https://learn.dlink.ru/pluginfile.php/85753/mod_lesson/page_contents/5959/Image_10_8.jpg" width="650"/></div>
+<p></p>
+<p style="text-align: center;"><b>Рис. 10.9</b> Настройка пользовательских правил маршрутизации</p><br/>
+<p style="text-align: center;"><img alt="Созданные пользовательские правила маршрутизации" class="img-responsive atto_image_button_text-bottom" height="154" src="https://learn.dlink.ru/pluginfile.php/85753/mod_lesson/page_contents/5959/Image_10_9.jpg" width="650"/></p>
+<p style="text-align: center;"><b>Рис. 10.10</b> Созданные пользовательские правила маршрутизации</p><br/>
+<p style="text-align: center;"><img alt="Правила маршрутизации по умолчанию и пользовательские правила" class="img-responsive atto_image_button_text-bottom" height="190" src="https://learn.dlink.ru/pluginfile.php/85753/mod_lesson/page_contents/5959/Image_10_10.jpg" width="528"/></p>
+<p style="text-align: center;"><b>Рис. 10.11</b> Правила маршрутизации по умолчанию и пользовательские правила</p><br/>
+<p>После создания пользовательских правил маршрутизации необходимо отредактировать правила преобразования адресов MASQUERADE, созданные по умолчанию для WAN-соединений ISP_1 и ISP_2, чтобы обеспечить корректную трансляцию адресов в соответствии с выбранными
+    маршрутами.
+</p><br/>
+<p style="text-align: center;"><img alt="Отредактированные правила трансляции адресов для соединений ISP_1 и ISP_2" class="img-responsive atto_image_button_text-bottom" height="136" src="https://learn.dlink.ru/pluginfile.php/85753/mod_lesson/page_contents/5959/Image_10_11.jpg" width="650"/></p>
+<p style="text-align: center;"><b>Рис. 10.12</b> Отредактированные правила трансляции адресов для соединений ISP_1 и ISP_2</p><br/>
+<p>Предположим, что на LAN-интерфейс маршрутизатора DSA-2xxx пришел пакет с IP-адресом источника 192.168.10.10/24 (из локальной сети офиса 1). Маршрутизатор начнет поиск правила маршрутизации, соответствующего параметрам пакета: IP-адрес сети источника 192.168.10.0/27
+    и интерфейс источника LAN. Поскольку подходящее правило будет найдено, то для поиска маршрута будет использоваться таблица маршрутизации static_1. В выбранной таблице маршрутизации осуществляется поиск маршрута, по которому пакет будет отправлен.
+    После определения маршрута пакет обрабатывается правилами фильтрации. В нашем примере настроено соответствующее правило преобразования адресов MASQUERADE.</p><p>Как видно на Рис. 10.13 трафик из локальной сети офиса 1 будет передаваться через провайдера ISP 1, то есть интерфейс WAN_1.<br/></p><br/>
+<p style="text-align: center;"><img alt="Передача трафика из офиса 1" class="img-responsive atto_image_button_text-bottom" height="294" src="https://learn.dlink.ru/pluginfile.php/85753/mod_lesson/page_contents/5959/Image_10_12.jpg" width="650"/></p><p style="text-align: center;"><b>Рис. 10.13</b> Передача трафика из офиса 1</p><p><br/></p><p>Трафик из локальной сети офиса 2 будет передаваться через провайдера ISP 2, то есть интерфейс WAN_2.</p><p><br/></p><p style="text-align: center;"><img alt="Передача трафика из офиса 2" class="img-responsive atto_image_button_text-bottom" height="299" src="https://learn.dlink.ru/pluginfile.php/85753/mod_lesson/page_contents/5959/Image_10_13.jpg" width="650"/></p>
+<p style="text-align: center;"><b>Рис. 10.14</b> Передача трафика из офиса 2</p>
+</div>
+</body>
+</html>
